@@ -1,8 +1,9 @@
 import { publicWorkshop } from "./demo-auth";
 import { HttpError } from "./http";
 import { normalizeEvidenceText, type IndexedPage } from "./pdf-index";
+import { r2Bucket, servePdfFromR2 } from "./r2-storage";
 import { d1, requireWorkshop, type NewFile } from "./storage";
-import { workshopPartBytes } from "./workshop-upload-protocol";
+import { legacyD1PartBytes } from "./workshop-upload-protocol";
 
 export interface WorkshopUpload {
   id: string;
@@ -11,20 +12,33 @@ export interface WorkshopUpload {
   sha: string;
   pages: number;
   ready: number;
+  r2_key?: string | null;
+  r2_upload_id?: string | null;
+}
+
+export function chunkedUploadEnabled() {
+  return publicWorkshop();
 }
 
 export function workshopUploads() {
-  if (!publicWorkshop()) throw new HttpError(404, "此環境未啟用分段上傳");
+  if (!chunkedUploadEnabled()) throw new HttpError(404, "此環境未啟用分段上傳");
   const db = d1();
-  if (!db) throw new Error("Workshop requires D1");
-  return { db, owner: requireWorkshop() };
+  if (!db) throw new Error("Chunked upload requires D1");
+  return { db, owner: requireWorkshop(), bucket: r2Bucket() };
 }
 
 export async function workshopUpload(id: string, project: string, role: string) {
   const { db, owner } = workshopUploads();
-  const upload = await db.prepare(
-    "SELECT id, name, bytes, sha, pages, ready FROM workshop_uploads WHERE owner = ? AND id = ? AND project = ? AND role = ?"
-  ).bind(owner, id, project, role).first<WorkshopUpload>();
+  let upload: WorkshopUpload | null = null;
+  try {
+    upload = await db.prepare(
+      "SELECT id, name, bytes, sha, pages, ready, r2_key, r2_upload_id FROM workshop_uploads WHERE owner = ? AND id = ? AND project = ? AND role = ?"
+    ).bind(owner, id, project, role).first<WorkshopUpload>();
+  } catch {
+    upload = await db.prepare(
+      "SELECT id, name, bytes, sha, pages, ready FROM workshop_uploads WHERE owner = ? AND id = ? AND project = ? AND role = ?"
+    ).bind(owner, id, project, role).first<WorkshopUpload>();
+  }
   if (!upload) throw new HttpError(404, "找不到此標案的上傳檔案");
   return upload;
 }
@@ -39,31 +53,59 @@ export async function workshopIndex(upload: WorkshopUpload) {
     ).bind(owner, upload.id, offset).all<{ page: number; lines: string }>();
     for (const item of results) {
       const lines: string[] = JSON.parse(item.lines);
-      index.push({ page: item.page, anchor: "P" + String(item.page).padStart(3, "0"),
-        lines, text: normalizeEvidenceText(lines.join(" ")) });
+      index.push({
+        page: item.page,
+        anchor: "P" + String(item.page).padStart(3, "0"),
+        lines,
+        text: normalizeEvidenceText(lines.join(" ")),
+      });
     }
   }
   if (index.length !== upload.pages) throw new Error("Workshop page index is incomplete");
   return index;
 }
 
-export function workshopFile(id: string, document: { upload: WorkshopUpload; bytes?: never } | { upload?: never; bytes: Buffer }): NewFile {
+export function workshopFile(
+  id: string,
+  document: { upload: WorkshopUpload; bytes?: never } | { upload?: never; bytes: Buffer }
+): NewFile {
   return document.upload ? { id, uploadId: document.upload.id } : { id, bytes: document.bytes };
 }
 
 export async function serveWorkshopUpload(req: Request, fileId: string) {
-  if (!publicWorkshop()) return null;
-  const { db, owner } = workshopUploads();
-  const upload = await db.prepare(
-    "SELECT u.id, u.bytes FROM workshop_files f JOIN workshop_uploads u ON u.owner = f.owner AND f.digest = 'upload:' || u.id " +
-    "WHERE f.owner = ? AND f.file_id = ? AND u.ready = 1"
-  ).bind(owner, fileId).first<Pick<WorkshopUpload, "id" | "bytes">>();
+  if (!chunkedUploadEnabled()) return null;
+  const { db, owner, bucket } = workshopUploads();
+  let upload: Pick<WorkshopUpload, "id" | "bytes" | "r2_key"> | null = null;
+  try {
+    upload = await db.prepare(
+      "SELECT u.id, u.bytes, u.r2_key FROM workshop_files f JOIN workshop_uploads u ON u.owner = f.owner AND f.digest = 'upload:' || u.id " +
+      "WHERE f.owner = ? AND f.file_id = ? AND u.ready = 1"
+    ).bind(owner, fileId).first<Pick<WorkshopUpload, "id" | "bytes" | "r2_key">>();
+  } catch {
+    try {
+      upload = await db.prepare(
+        "SELECT u.id, u.bytes FROM workshop_files f JOIN workshop_uploads u ON u.owner = f.owner AND f.digest = 'upload:' || u.id " +
+        "WHERE f.owner = ? AND f.file_id = ? AND u.ready = 1"
+      ).bind(owner, fileId).first<Pick<WorkshopUpload, "id" | "bytes">>();
+    } catch {
+      return null;
+    }
+  }
   if (!upload) return null;
 
+  if (upload.r2_key) {
+    if (!bucket) throw new HttpError(503, "原檔儲存服務暫時無法使用");
+    return servePdfFromR2(req, bucket, upload.r2_key);
+  }
+
   const headers = new Headers({
-    "Content-Type": "application/pdf", "Content-Disposition": 'inline; filename="document.pdf"',
-    "Cache-Control": "private, no-store", "Accept-Ranges": "bytes", "X-Content-Type-Options": "nosniff",
-    "Content-Security-Policy": "frame-ancestors 'self'", "Cross-Origin-Resource-Policy": "same-origin",
+    "Content-Type": "application/pdf",
+    "Content-Disposition": 'inline; filename="document.pdf"',
+    "Cache-Control": "private, no-store",
+    "Accept-Ranges": "bytes",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Cross-Origin-Resource-Policy": "same-origin",
   });
   const range = req.headers.get("range");
   let start = 0;
@@ -81,8 +123,8 @@ export async function serveWorkshopUpload(req: Request, fileId: string) {
     headers.set("Content-Range", "bytes " + start + "-" + end + "/" + upload.bytes);
   }
   headers.set("Content-Length", String(end - start + 1));
-  const lastPart = Math.floor(end / workshopPartBytes);
-  let nextPart = Math.floor(start / workshopPartBytes);
+  const lastPart = Math.floor(end / legacyD1PartBytes);
+  let nextPart = Math.floor(start / legacyD1PartBytes);
   let fetched: { part: number; bytes: string }[] = [];
   const body = new ReadableStream<Uint8Array>({
     async pull(controller) {
@@ -94,7 +136,7 @@ export async function serveWorkshopUpload(req: Request, fileId: string) {
       }
       const current = fetched.shift();
       if (!current || current.part !== nextPart) throw new Error("Workshop file chunk missing");
-      const offset = nextPart * workshopPartBytes;
+      const offset = nextPart * legacyD1PartBytes;
       const data = Buffer.from(current.bytes, "base64");
       controller.enqueue(data.subarray(Math.max(0, start - offset), Math.min(data.length, end - offset + 1)));
       if (nextPart++ === lastPart) controller.close();

@@ -1,5 +1,5 @@
 import { normalizeEvidenceText } from "./pdf-index";
-import { workshopIndexBatchBytes, workshopPartBytes } from "./workshop-upload-protocol";
+import { maxUploadBytes, maxUploadMiB, workshopIndexBatchBytes, workshopPartBytes } from "./workshop-upload-protocol";
 
 type IndexPage = { page: number; lines: string[] };
 type Progress = (message: string) => void;
@@ -41,6 +41,7 @@ async function uploadRequest<T>(body: Record<string, unknown> | Blob, suffix = "
 
 async function stage(file: File, project_id: string, report: Progress) {
   if (!/\.pdf$/i.test(file.name) || !file.size) throw new Error("請選擇非空的 PDF 檔案。");
+  if (file.size > maxUploadBytes) throw new Error("PDF 上限為 " + maxUploadMiB + " MiB。");
   const existing = completed.get(file)?.get(project_id);
   if (existing) return existing;
 
@@ -57,9 +58,16 @@ async function stage(file: File, project_id: string, report: Progress) {
       void file.slice(begin, end).arrayBuffer().then(bytes => this.onDataRange(begin, new Uint8Array(bytes))).catch(failRange);
     }
   }
-  const document = pdfjs.getDocument({ range: new LocalFileRange(file.size, head, true),
-    disableStream: true, disableAutoFetch: true, useWorkerFetch: false,
-    useSystemFonts: false, disableFontFace: true, stopAtErrors: true, enableXfa: false });
+  const document = pdfjs.getDocument({
+    range: new LocalFileRange(file.size, head, true),
+    disableStream: true,
+    disableAutoFetch: true,
+    useWorkerFetch: false,
+    useSystemFonts: false,
+    disableFontFace: true,
+    stopAtErrors: true,
+    enableXfa: false,
+  });
   try {
     const pdf = await Promise.race([document.promise, rangeFailed]).catch((error: unknown) => {
       if (error instanceof Error && error.name === "PasswordException") throw new Error("PDF 已加密，無法建立頁面索引。");
@@ -71,13 +79,14 @@ async function stage(file: File, project_id: string, report: Progress) {
     if ((actions && (actions instanceof Map ? actions.size : Object.keys(actions).length)) ||
         (attachments && (attachments instanceof Map ? attachments.size : Object.keys(attachments).length)) ||
         (initialAction && "action" in initialAction && Boolean((initialAction as { action?: unknown }).action)) || pdf.isPureXfa) {
-      throw new Error("PDF 含程式動作、內嵌附件或 XFA 表單，展示站不處理。");
+      throw new Error("PDF 含程式動作、內嵌附件或 XFA 表單，系統不處理。");
     }
-    const uploaded = await uploadRequest<{ id: string; ready?: boolean; parts?: number[]; indexed?: number[] }>(
+    const uploaded = await uploadRequest<{ id: string; ready?: boolean; parts?: number[]; indexed?: number[]; partBytes?: number }>(
       { action: "begin", project_id, name: file.name, bytes: file.size, pages: pdf.numPages, sha });
     const id = uploaded.id;
     if (!uploaded.ready) {
-      const count = Math.ceil(file.size / workshopPartBytes);
+      const partBytes = uploaded.partBytes ?? workshopPartBytes;
+      const count = Math.ceil(file.size / partBytes);
       const available = new Set(uploaded.parts);
       let saved = available.size;
       for (let start = 0; start < count; start += 4) {
@@ -85,7 +94,7 @@ async function stage(file: File, project_id: string, report: Progress) {
         for (let part = start; part < Math.min(count, start + 4); part++) {
           if (available.has(part)) continue;
           const query = new URLSearchParams({ project: project_id, id, part: String(part) });
-          work.push(uploadRequest(file.slice(part * workshopPartBytes, (part + 1) * workshopPartBytes), "?" + query));
+          work.push(uploadRequest(file.slice(part * partBytes, (part + 1) * partBytes), "?" + query));
         }
         if (work.length) await Promise.all(work);
         saved += work.length;
@@ -129,16 +138,22 @@ async function stage(file: File, project_id: string, report: Progress) {
 }
 
 export async function postDocument(
-  path: string, form: FormData, publicWorkshop: boolean, report: Progress, nextMessage: string,
+  path: string, form: FormData, useChunkedUpload: boolean, report: Progress, nextMessage: string,
 ) {
-  if (!publicWorkshop) return fetch(path, { method: "POST", body: form });
+  if (!useChunkedUpload) return fetch(path, { method: "POST", body: form });
   const file = form.get("file");
   if (!(file instanceof File)) throw new Error("請選擇 PDF 檔案。");
-  if (form.get("online_authorized") !== "yes") throw new Error("請確認文件已獲授權上傳。");
+  const authorized = form.get("online_authorized") === "yes" ||
+    form.get("local_authorized") === "yes" ||
+    form.get("test_data") === "yes";
+  if (!authorized) throw new Error("請確認文件已獲授權上傳。");
   const project = String(form.get("project_id") ?? "");
   const upload_id = await stage(file, project, report);
   const fields = Object.fromEntries(Array.from(form.entries()).filter(([key]) => key !== "file"));
   report(nextMessage);
-  return fetch(path, { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...fields, upload_id }) });
+  return fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...fields, upload_id }),
+  });
 }

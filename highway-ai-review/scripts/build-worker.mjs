@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,4 +13,19 @@ if (process.platform === "win32") {
 }
 const build = spawnSync(process.execPath, [cli, "build", ...process.argv.slice(2)], { stdio: "inherit", env });
 if (build.error) throw build.error;
+if ((build.status ?? 1) === 0) {
+  const dist = path.resolve("node_modules/unpdf/dist");
+  const reader = path.resolve(".open-next/assets/workshop-pdf");
+  if (existsSync(dist)) {
+    mkdirSync(reader, { recursive: true });
+    for (const name of readdirSync(dist)) {
+      if (name.startsWith("pdfjs") && name.endsWith(".mjs")) {
+        copyFileSync(path.join(dist, name), path.join(reader, name));
+      }
+    }
+    if (existsSync(path.join(dist, "licenses"))) {
+      cpSync(path.join(dist, "licenses"), path.join(reader, "licenses"), { recursive: true });
+    }
+  }
+}
 process.exitCode = build.status ?? 1;

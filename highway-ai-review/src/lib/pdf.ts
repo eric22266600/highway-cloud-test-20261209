@@ -1,9 +1,9 @@
 import { PDFArray, PDFDict, PDFDocument, PDFName, PDFObject, PDFStream } from "pdf-lib";
 import { publicWorkshop } from "./demo-auth";
-import { workshopFileDigest, isWorkshopDigest } from "./workshop-files";
 import { bodyObject, HttpError } from "./http";
-import { workshopUpload, type WorkshopUpload } from "./workshop-uploads";
 import { onlinePageLimit, onlinePdfLimit, onlineTestEnabled } from "./online-test";
+import { isWorkshopDigest, workshopFileDigest } from "./workshop-files";
+import { chunkedUploadEnabled, workshopUpload, type WorkshopUpload } from "./workshop-uploads";
 
 const maxFile = 5 * 1024 * 1024;
 const forbidden = new Set(["JS", "JavaScript", "AA", "OpenAction", "Launch", "EmbeddedFiles", "EmbeddedFile",
@@ -66,7 +66,7 @@ type ProjectPdf = { file: { name: string }; pages: number; size: number } &
 
 export async function readProjectPdf(form: FormData, project: string, role: string): Promise<ProjectPdf> {
   const uploadId = form.get("upload_id");
-  if (publicWorkshop() && typeof uploadId === "string") {
+  if (chunkedUploadEnabled() && typeof uploadId === "string") {
     const upload = await workshopUpload(uploadId, project, role);
     if (!upload.ready) throw new HttpError(409, "PDF 上傳或索引尚未完成，可重新選取原檔續傳。");
     return { upload, file: { name: upload.name }, pages: upload.pages, size: upload.bytes, sha: upload.sha };
@@ -76,7 +76,7 @@ export async function readProjectPdf(form: FormData, project: string, role: stri
 }
 
 export async function uploadForm(req: Request) {
-  if (publicWorkshop() && req.headers.get("content-type")?.startsWith("application/json")) {
+  if (chunkedUploadEnabled() && req.headers.get("content-type")?.startsWith("application/json")) {
     const fields = await bodyObject(req);
     const form = new FormData();
     for (const [key, value] of Object.entries(fields)) {
@@ -87,7 +87,7 @@ export async function uploadForm(req: Request) {
     return form;
   }
 
-  const limit = onlineTestEnabled() ? onlinePdfLimit + 256 * 1024 : maxFile + 65536;
+  const limit = onlineTestEnabled() ? onlinePdfLimit + 256 * 1024 : maxFile + 256 * 1024;
   const tooLarge = () => new HttpError(413, "上傳資料超過容量上限");
   if (Number(req.headers.get("content-length")) > limit) throw tooLarge();
   if (!req.body || !req.headers.get("content-type")?.startsWith("multipart/form-data;")) {

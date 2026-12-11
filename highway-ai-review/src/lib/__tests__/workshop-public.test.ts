@@ -6,7 +6,7 @@ import { inWorkshop, loadDatabase, mutateDatabase, remainingWorkersAiCalls, rese
 import { readPdfUpload } from "../pdf";
 import { POST as startProject } from "../../app/api/local-projects/route";
 import { POST as upload, PUT as part } from "../../app/api/workshop-uploads/route";
-import { workshopPartBytes } from "../workshop-upload-protocol";
+import { legacyD1PartBytes } from "../workshop-upload-protocol";
 import { serveWorkshopUpload, workshopIndex, workshopUpload } from "../workshop-uploads";
 import { readWorkshop } from "../demo-auth";
 
@@ -106,19 +106,19 @@ it("WORKSHOP-04 | 分段上傳、重試、末頁索引、續傳及原文 Range �
   expect(created.status).toBe(201);
   const { project } = await created.json();
   const project_id = project.project_id;
-  const bytes = Buffer.alloc(workshopPartBytes + 7, 42);
+  const bytes = Buffer.alloc(legacyD1PartBytes + 7, 42);
   bytes.write("%PDF-1.7\n");
   const first = await upload(request({ action: "begin", project_id, name: "合成.pdf", bytes: bytes.length, pages: 500, sha: "a".repeat(64) }));
   const { id } = await first.json();
   expect(id).toMatch(/^[\da-f-]{36}$/);
   const packet = (number: number) => new Request(origin + "/?project=" + project_id + "&id=" + id + "&part=" + number, {
     method: "PUT", headers: { cookie: workshopCookie + "=" + session.token, origin },
-    body: new Uint8Array(bytes.subarray(number * workshopPartBytes, (number + 1) * workshopPartBytes)),
+    body: new Uint8Array(bytes.subarray(number * legacyD1PartBytes, (number + 1) * legacyD1PartBytes)),
   });
   expect((await part(packet(0))).status).toBe(200);
   expect((await part(packet(0))).status).toBe(200);
   const resumed = await upload(request({ action: "begin", project_id, name: "合成.pdf", bytes: bytes.length, pages: 500, sha: "a".repeat(64) }));
-  expect(await resumed.json()).toMatchObject({ id, parts: [0], indexed: [] });
+  expect(await resumed.json()).toMatchObject({ id, partBytes: legacyD1PartBytes, parts: [0], indexed: [] });
   expect((await upload(request({ action: "finish", project_id, id }))).status).toBe(409);
   expect((await upload(request({ action: "finish", project_id, id }, other))).status).toBe(404);
   expect((await part(packet(1))).status).toBe(200);
@@ -136,6 +136,9 @@ it("WORKSHOP-04 | 分段上傳、重試、末頁索引、續傳及原文 Range �
     expect(index.at(-1)).toMatchObject({ page: 500, text: "末頁夜間經常巡查完成 0 次。" });
     const file = "pdf-" + crypto.randomUUID();
     await mutateDatabase(() => null, { id: file, uploadId: id });
+    sql.exec(readFileSync(new URL("../../../migrations-workshop/0003_r2_uploads.sql", import.meta.url), "utf8"));
+    const entire = await serveWorkshopUpload(new Request(origin), file);
+    expect(Buffer.from(await entire!.arrayBuffer())).toEqual(bytes);
     const response = await serveWorkshopUpload(new Request(origin, { headers: { range: "bytes=-9" } }), file);
     expect(response?.status).toBe(206);
     expect(response?.headers.get("content-range")).toBe("bytes " + (bytes.length - 9) + "-" + (bytes.length - 1) + "/" + bytes.length);

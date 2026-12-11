@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { postDocument } from "@/lib/workshop-upload-client";
+import { maxUploadMiB } from "@/lib/workshop-upload-protocol";
 import ContractManager, { type QueueState } from "./ContractManager";
 import type { ContractClause, Project } from "@/lib/types";
 
@@ -15,12 +16,14 @@ interface Entry {
 const fileLimit = 6;
 const byteLimit = 10 * 1024 * 1024;
 
-export default function ContractBatchManager({ projects, clauses, onRefresh, publicWorkshop = false }: {
+export default function ContractBatchManager({ projects, clauses, onRefresh, publicWorkshop = false, chunkedUpload = false }: {
   publicWorkshop?: boolean;
+  chunkedUpload?: boolean;
   projects: Project[];
   clauses: ContractClause[];
   onRefresh: () => Promise<void>;
 }) {
+  const useChunked = chunkedUpload || publicWorkshop;
   const [entries, setEntries] = useState<Entry[]>([]);
   const [selected, setSelected] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
@@ -32,8 +35,8 @@ export default function ContractBatchManager({ projects, clauses, onRefresh, pub
     const messages: string[] = [];
     const pending = [...entries];
     for (const file of Array.from(files)) {
-      if (!/\.pdf$/i.test(file.name) || file.size === 0 || (!publicWorkshop && file.size > byteLimit)) {
-        messages.push(file.name + (publicWorkshop ? " 未加入。請選擇非空的 PDF。" : " 未加入。請選擇 10 MiB 內且非空的 PDF。"));
+      if (!/\.pdf$/i.test(file.name) || file.size === 0 || file.size > byteLimit) {
+        messages.push(file.name + ` 未加入。請選擇 10 MiB 內且非空的 PDF。`);
       } else if (pending.some(({ file: item }) => item.name === file.name && item.size === file.size && item.lastModified === file.lastModified)) {
         messages.push(file.name + " 已在佇列。");
       } else if (!publicWorkshop && pending.length >= fileLimit) {
@@ -64,7 +67,7 @@ export default function ContractBatchManager({ projects, clauses, onRefresh, pub
           form.set("action", "inspect");
           form.set("project_id", project.project_id);
           form.set("online_authorized", "yes");
-          const response = await postDocument("/api/contracts", form, publicWorkshop,
+          const response = await postDocument("/api/contracts", form, useChunked,
             detail => update(entry.id, "處理中", detail), "正在核對文件索引…");
           const data = await response.json();
           if (!response.ok) throw new Error(data.error || "文件檢查失敗");
@@ -88,7 +91,7 @@ export default function ContractBatchManager({ projects, clauses, onRefresh, pub
           onChange={(event) => { addFiles(event.currentTarget.files); event.currentTarget.value = ""; }} />
       </label>
       <p className="text-sm text-secondary">
-        {publicWorkshop ? "支援文字型 PDF 分段上傳。中斷後，可用同一工作區重選原檔續傳。" : "每批最多 6 份，每份限 10 MiB 和 120 頁的文字型 PDF。"}
+        {useChunked ? `支援文字型 PDF 分段上傳至工作坊（單檔上限 ${maxUploadMiB} MiB）。中斷後可重選原檔續傳。` : `每批最多 6 份，每份限 10 MiB 和 120 頁的文字型 PDF。`}
         AI 擷取依文件分批執行，每案最多 40 條可供廠商 AI 預審。
       </p>
       {errors.length > 0 && <ul role="alert" className="text-sm text-red-800">{errors.map((error, index) => <li key={index}>{error}</li>)}</ul>}
@@ -115,7 +118,7 @@ export default function ContractBatchManager({ projects, clauses, onRefresh, pub
       </>}
     </section>
     {entries.map((entry) => <div key={entry.id} hidden={entry.id !== selected || busy}>
-      <ContractManager localMvp onlineTest publicWorkshop={publicWorkshop} projects={projects} clauses={clauses} onRefresh={onRefresh}
+      <ContractManager localMvp onlineTest publicWorkshop={publicWorkshop} chunkedUpload={useChunked} projects={projects} clauses={clauses} onRefresh={onRefresh}
         queued={{ file: entry.file, confirmed: entry.state === "已匯入",
           onState: (state, detail) => update(entry.id, state, detail) }} />
     </div>)}
