@@ -3,10 +3,9 @@ import { publicWorkshop } from "./demo-auth";
 import { bodyObject, HttpError } from "./http";
 import { onlinePageLimit, onlinePdfLimit, onlineTestEnabled } from "./online-test";
 import { isWorkshopDigest, workshopFileDigest } from "./workshop-files";
-import { maxUploadBytes } from "./workshop-upload-protocol";
 import { chunkedUploadEnabled, workshopUpload, type WorkshopUpload } from "./workshop-uploads";
 
-const maxFile = maxUploadBytes;
+const maxFile = 5 * 1024 * 1024;
 const forbidden = new Set(["JS", "JavaScript", "AA", "OpenAction", "Launch", "EmbeddedFiles", "EmbeddedFile",
   "XFA", "RichMedia", "SubmitForm", "GoToR", "GoToE", "URI", "ImportData", "Rendition", "Movie", "Sound"]);
 

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { postDocument } from "@/lib/workshop-upload-client";
-import { maxUploadBytes, maxUploadMiB } from "@/lib/workshop-upload-protocol";
+import { maxUploadMiB } from "@/lib/workshop-upload-protocol";
 import ContractManager, { type QueueState } from "./ContractManager";
 import type { ContractClause, Project } from "@/lib/types";
 
@@ -14,7 +14,7 @@ interface Entry {
 }
 
 const fileLimit = 6;
-const byteLimit = maxUploadBytes;
+const byteLimit = 10 * 1024 * 1024;
 
 export default function ContractBatchManager({ projects, clauses, onRefresh, publicWorkshop = false, chunkedUpload = false }: {
   publicWorkshop?: boolean;
@@ -36,7 +36,7 @@ export default function ContractBatchManager({ projects, clauses, onRefresh, pub
     const pending = [...entries];
     for (const file of Array.from(files)) {
       if (!/\.pdf$/i.test(file.name) || file.size === 0 || file.size > byteLimit) {
-        messages.push(file.name + ` 未加入。請選擇 ${maxUploadMiB} MiB 內且非空的 PDF。`);
+        messages.push(file.name + ` 未加入。請選擇 10 MiB 內且非空的 PDF。`);
       } else if (pending.some(({ file: item }) => item.name === file.name && item.size === file.size && item.lastModified === file.lastModified)) {
         messages.push(file.name + " 已在佇列。");
       } else if (!publicWorkshop && pending.length >= fileLimit) {
@@ -91,7 +91,7 @@ export default function ContractBatchManager({ projects, clauses, onRefresh, pub
           onChange={(event) => { addFiles(event.currentTarget.files); event.currentTarget.value = ""; }} />
       </label>
       <p className="text-sm text-secondary">
-        {useChunked ? `支援文字型 PDF 分段上傳至 Cloudflare R2（單檔上限 ${maxUploadMiB} MiB）。中斷後可重選原檔續傳。` : `每批最多 6 份，每份限 ${maxUploadMiB} MiB 和 120 頁的文字型 PDF。`}
+        {useChunked ? `支援文字型 PDF 分段上傳至工作坊（單檔上限 ${maxUploadMiB} MiB）。中斷後可重選原檔續傳。` : `每批最多 6 份，每份限 10 MiB 和 120 頁的文字型 PDF。`}
         AI 擷取依文件分批執行，每案最多 40 條可供廠商 AI 預審。
       </p>
       {errors.length > 0 && <ul role="alert" className="text-sm text-red-800">{errors.map((error, index) => <li key={index}>{error}</li>)}</ul>}

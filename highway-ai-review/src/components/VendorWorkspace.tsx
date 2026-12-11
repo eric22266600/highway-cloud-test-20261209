@@ -577,7 +577,7 @@ export default function VendorWorkspace({
             </div>
 
             <div className="flex flex-wrap gap-4 text-xs">
-              <label><input type="checkbox" checked={testData} onChange={(e) => setTestData(e.target.checked)} /> {onlineTest ? (chunkedUpload || publicWorkshop) ? "確認文件已獲授權上傳至 Cloudflare R2（單檔 100 MiB 內，支援分段上傳）" : "確認文件已獲授權上傳至 Cloudflare 測試站（文字 PDF，100 MiB、120 頁內）" : localMvp ? "確認文件已獲授權於本機處理" : "確認這是獲准用於 Demo 的測試 PDF"}</label>
+              <label><input type="checkbox" checked={testData} onChange={(e) => setTestData(e.target.checked)} /> {onlineTest ? (chunkedUpload || publicWorkshop) ? "確認文件已獲授權上傳至工作坊（單檔 100 MiB 內，支援分段上傳）" : "確認文件已獲授權上傳至 Cloudflare 測試站（文字 PDF，10 MiB、120 頁內）" : localMvp ? "確認文件已獲授權於本機處理" : "確認這是獲准用於 Demo 的測試 PDF"}</label>
               {!localMvp && !creatingNew && currentSub?.status === "Rejected" && currentSub.submission_id === "SUB-2026-001" &&
                 <label><input type="checkbox" checked={demoSample} onChange={(e) => setDemoSample(e.target.checked)} /> 使用固定 Demo 範本離線展示</label>}
               <label><input type="checkbox" checked={aiConsent} onChange={(e) => setAiConsent(e.target.checked)} /> {onlineTest ? "同意將逐頁文字片段交給 Cloudflare Workers AI 執行預審" : localMvp ? "以 LM Studio 在本機執行預審" : "同意由 AI 預審核准合成 PDF 的文字"}</label>

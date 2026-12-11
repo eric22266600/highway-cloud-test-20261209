@@ -238,12 +238,18 @@ describe("Cloudflare R2 上傳與 100 MiB 容量限制", () => {
     expect((await putChunk(1)).status).toBe(200);
     // 模擬中斷後重新 begin 續傳
     const resumed = await upload(req({ action: "begin", project_id, name: "multi.pdf", bytes: multiBytes.length, pages: 2, sha: "2".repeat(64) }));
-    expect(await resumed.json()).toMatchObject({ id: multiId, parts: [0, 1], indexed: [] });
+    expect(await resumed.json()).toMatchObject({ id: multiId, partBytes: workshopPartBytes, parts: [0, 1], indexed: [] });
     // 重傳第 1 段 + 補傳第 2 段
     expect((await putChunk(1)).status).toBe(200);
     expect((await putChunk(2)).status).toBe(200);
     expect((await upload(req({ action: "index", project_id, id: multiId, items: [{ page: 1, lines: ["第1頁"] }, { page: 2, lines: ["第2頁"] }] }))).status).toBe(200);
-    expect((await upload(req({ action: "finish", project_id, id: multiId }))).status).toBe(200);
+    sql.exec("CREATE TRIGGER stop_ready BEFORE UPDATE OF ready ON workshop_uploads BEGIN SELECT RAISE(ABORT, '模擬 D1 暫時失敗'); END");
+    const finish = () => upload(req({ action: "finish", project_id, id: multiId }));
+    expect((await finish()).status).toBe(500);
+    expect(sql.prepare("SELECT ready FROM workshop_uploads WHERE id = ?").get(multiId)).toMatchObject({ ready: 0 });
+    sql.exec("DROP TRIGGER stop_ready");
+    expect((await finish()).status).toBe(200);
+    expect((await finish()).status).toBe(200);
 
     // 驗證 D1 workshop_upload_parts 沒有存任何檔體 bytes
     const storedParts = sql.prepare("SELECT bytes, etag FROM workshop_upload_parts WHERE upload_id = ?").all(multiId) as { bytes: string; etag: string }[];
@@ -283,7 +289,7 @@ describe("Cloudflare R2 上傳與 100 MiB 容量限制", () => {
     });
   });
 
-  it("R2-02 | 標準測試站（非公開工作坊）直接寫入 R2、衝突自動回滾且支援分段上傳", async () => {
+  it("R2-02 | 標準測試站（非公開工作坊）直接寫入 R2、衝突自動回滾並維持後端 PDF 驗證入口", async () => {
     for (const [k, v] of Object.entries({
       HIGHWAY_ONLINE_TEST: "true",
       HIGHWAY_MODE: "demo",
@@ -321,44 +327,17 @@ describe("Cloudflare R2 上傳與 100 MiB 容量限制", () => {
     ).rejects.toBeInstanceOf(StorageConflict);
     expect(bucket.objects.has(`files/${conflictId}.pdf`)).toBe(false);
 
-    // 3. 標準測試站也支援分段上傳至 R2（owner = 'site'）
+    // 受保護站不可繞過原有伺服器端 PDF 驗證。
     const authHeader = "Basic " + Buffer.from("test-reviewer:very-long-test-password-1234").toString("base64");
     const sessionToken = await createSession("eng.wang@freeway.gov.tw", "engineer");
-    const headers = {
-      authorization: authHeader,
-      cookie: `highway_demo_session=${sessionToken}`,
-      origin,
-      "Content-Type": "application/json",
-    };
-    const siteBytes = Buffer.from("%PDF-1.7\nsite-chunked-r2");
+    expect(getConfigStatus().chunkedUpload).toBe(false);
     const beginRes = await upload(new Request(origin, {
       method: "POST",
-      headers,
-      body: JSON.stringify({ action: "begin", project_id: "PRJ-115-001", name: "site.pdf", bytes: siteBytes.length, pages: 1, sha: "3".repeat(64) }),
+      headers: { authorization: authHeader, cookie: "highway_demo_session=" + sessionToken,
+        origin, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "begin", project_id: "PRJ-115-001", name: "site.pdf",
+        bytes: 30, pages: 1, sha: "3".repeat(64) }),
     }));
-    expect(beginRes.status).toBe(200);
-    const { id: siteUploadId } = await beginRes.json();
-
-    expect((await part(new Request(`${origin}/?project=PRJ-115-001&id=${siteUploadId}&part=0`, {
-      method: "PUT",
-      headers: { authorization: authHeader, cookie: `highway_demo_session=${sessionToken}`, origin },
-      body: new Uint8Array(siteBytes),
-    }))).status).toBe(200);
-    expect((await upload(new Request(origin, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ action: "index", project_id: "PRJ-115-001", id: siteUploadId, items: [{ page: 1, lines: ["標準站分段上傳"] }] }),
-    }))).status).toBe(200);
-    expect((await upload(new Request(origin, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ action: "finish", project_id: "PRJ-115-001", id: siteUploadId }),
-    }))).status).toBe(200);
-
-    const linkedId = "pdf-" + crypto.randomUUID();
-    await mutateDatabase(() => null, { id: linkedId, uploadId: siteUploadId });
-    const streamed = await serveWorkshopUpload(new Request(origin), linkedId);
-    expect(streamed?.status).toBe(200);
-    expect(Buffer.from(await streamed!.arrayBuffer()).equals(siteBytes)).toBe(true);
+    expect(beginRes.status).toBe(404);
   });
 });

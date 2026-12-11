@@ -5,7 +5,6 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { publicWorkshop } from "./demo-auth";
 import { createInitialDemoDb } from "./demo-seed";
 import fixtures from "./demo-pdfs.json";
-import { onlineTestEnabled } from "./online-test";
 import { deleteR2Prefix, putPdfToR2, r2Bucket, r2FileKey, readPdfBufferFromR2 } from "./r2-storage";
 import type { AppDatabase, SystemConfigStatus } from "./types";
 import { isWorkshopDigest, workshopFileDigest } from "./workshop-files";
@@ -61,7 +60,7 @@ export function getConfigStatus(): SystemConfigStatus {
     hasGoogleSheets: false,
     hasGoogleDrive: false,
     hasR2Storage: hasR2,
-    chunkedUpload: publicWorkshop() || (process.env.DEMO_STORAGE === "d1" && (hasR2 || onlineTestEnabled())),
+    chunkedUpload: publicWorkshop(),
     maxUploadBytes,
     resetEnabled: process.env.DEMO_ALLOW_RESET === "true",
   };
@@ -177,6 +176,7 @@ export async function mutateDatabase<T>(change: Mutation<T>, file?: NewFile, res
       return result;
     }
 
+    if (file && "uploadId" in file) throw new Error("Workshop upload outside workshop");
     const bucket = r2Bucket();
     const { db, revision } = await snapshot(binding);
     const result = change(db);
@@ -187,11 +187,7 @@ export async function mutateDatabase<T>(change: Mutation<T>, file?: NewFile, res
 
     let uploadedR2Key: string | null = null;
     if (file) {
-      if ("uploadId" in file) {
-        statements.push(binding.prepare(
-          "INSERT INTO workshop_files (owner, file_id, digest) SELECT 'site', ?, ? WHERE EXISTS (SELECT 1 FROM demo_state WHERE id = 1 AND revision = ?)"
-        ).bind(file.id, "upload:" + file.uploadId, revision));
-      } else if (bucket) {
+      if (bucket) {
         uploadedR2Key = r2FileKey(file.id);
         await putPdfToR2(bucket, uploadedR2Key, file.bytes, { fileId: file.id });
       } else {

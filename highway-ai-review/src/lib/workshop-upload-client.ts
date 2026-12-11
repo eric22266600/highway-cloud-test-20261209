@@ -81,11 +81,12 @@ async function stage(file: File, project_id: string, report: Progress) {
         (initialAction && "action" in initialAction && Boolean((initialAction as { action?: unknown }).action)) || pdf.isPureXfa) {
       throw new Error("PDF 含程式動作、內嵌附件或 XFA 表單，系統不處理。");
     }
-    const uploaded = await uploadRequest<{ id: string; ready?: boolean; parts?: number[]; indexed?: number[] }>(
+    const uploaded = await uploadRequest<{ id: string; ready?: boolean; parts?: number[]; indexed?: number[]; partBytes?: number }>(
       { action: "begin", project_id, name: file.name, bytes: file.size, pages: pdf.numPages, sha });
     const id = uploaded.id;
     if (!uploaded.ready) {
-      const count = Math.ceil(file.size / workshopPartBytes);
+      const partBytes = uploaded.partBytes ?? workshopPartBytes;
+      const count = Math.ceil(file.size / partBytes);
       const available = new Set(uploaded.parts);
       let saved = available.size;
       for (let start = 0; start < count; start += 4) {
@@ -93,11 +94,11 @@ async function stage(file: File, project_id: string, report: Progress) {
         for (let part = start; part < Math.min(count, start + 4); part++) {
           if (available.has(part)) continue;
           const query = new URLSearchParams({ project: project_id, id, part: String(part) });
-          work.push(uploadRequest(file.slice(part * workshopPartBytes, (part + 1) * workshopPartBytes), "?" + query));
+          work.push(uploadRequest(file.slice(part * partBytes, (part + 1) * partBytes), "?" + query));
         }
         if (work.length) await Promise.all(work);
         saved += work.length;
-        report("上傳原始 PDF 至 Cloudflare R2 · " + saved + "／" + count + " 段");
+        report("上傳原始 PDF · " + saved + "／" + count + " 段");
       }
       const indexed = new Set(uploaded.indexed);
       let pending: IndexPage[] = [];

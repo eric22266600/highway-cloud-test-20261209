@@ -1,12 +1,16 @@
 import { authorize, bodyObject, endpoint, HttpError, isObject, json, projectFor, requiredText } from "@/lib/http";
 import { normalizeEvidenceText } from "@/lib/pdf-index";
 import { r2UploadKey } from "@/lib/r2-storage";
-import { maxUploadBytes, maxUploadMiB, workshopIndexBatchBytes, workshopPartBytes } from "@/lib/workshop-upload-protocol";
+import { legacyD1PartBytes, maxUploadBytes, maxUploadMiB, workshopIndexBatchBytes, workshopPartBytes } from "@/lib/workshop-upload-protocol";
 import { workshopUpload, workshopUploads } from "@/lib/workshop-uploads";
 
 function positiveInteger(value: unknown, name: string) {
   if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 1) throw new HttpError(400, name + "格式不正確");
   return value;
+}
+
+function partSize(upload: { r2_key?: string | null }) {
+  return upload.r2_key ? workshopPartBytes : legacyD1PartBytes;
 }
 
 export const POST = endpoint(async (req) => {
@@ -74,13 +78,14 @@ export const POST = endpoint(async (req) => {
       db.prepare("SELECT page FROM workshop_upload_pages WHERE owner = ? AND upload_id = ?")
         .bind(owner, found.id).all<{ page: number }>(),
     ]);
-    return json({ id: found.id, parts: parts.results.map(item => item.part), indexed: indexed.results.map(item => item.page) });
+    const record = await workshopUpload(found.id, project, user.role);
+    return json({ id: found.id, partBytes: partSize(record), parts: parts.results.map(item => item.part), indexed: indexed.results.map(item => item.page) });
   }
 
   const upload = await workshopUpload(requiredText(body.id, "上傳識別碼"), project, user.role);
   if (body.action === "finish") {
     if (upload.ready) return json({ ready: true });
-    const expectedParts = Math.ceil(upload.bytes / workshopPartBytes);
+    const expectedParts = Math.ceil(upload.bytes / partSize(upload));
     // cost-ok: 受主鍵(owner, upload_id, part/page)索引限定；每次最多 20 段與數百頁 × 僅於上傳完成呼叫 1 次，遠低於 500 萬列
     let savedParts: { part: number; etag?: string | null }[];
     try {
@@ -102,13 +107,25 @@ export const POST = endpoint(async (req) => {
     }
     if (!pages.has_text) throw new HttpError(422, "PDF 找不到可讀的文字層");
 
-    if (bucket && upload.r2_key && upload.r2_upload_id) {
-      if (savedParts.some((row) => !row.etag)) {
-        throw new HttpError(409, "R2 分段資訊不完整，可重新選取原檔續傳");
+    if (upload.r2_key) {
+      if (!bucket) throw new HttpError(503, "原檔儲存服務暫時無法使用");
+      const key = upload.r2_key;
+      let object = await bucket.head(key);
+      if (!object && upload.r2_upload_id) {
+        if (savedParts.some((row) => !row.etag)) {
+          throw new HttpError(409, "R2 分段資訊不完整，可重新選取原檔續傳");
+        }
+        try {
+          object = await bucket.resumeMultipartUpload(key, upload.r2_upload_id).complete(
+            savedParts.map((row) => ({ partNumber: row.part + 1, etag: row.etag! }))
+          );
+        } catch (error) {
+          // A concurrent or interrupted finish may already have completed this unique key.
+          object = await bucket.head(key);
+          if (!object) throw error;
+        }
       }
-      await bucket.resumeMultipartUpload(upload.r2_key, upload.r2_upload_id).complete(
-        savedParts.map((row) => ({ partNumber: row.part + 1, etag: row.etag! }))
-      );
+      if (object?.size !== upload.bytes) throw new HttpError(409, "R2 原檔大小無法核對");
     }
 
     await db.prepare("UPDATE workshop_uploads SET ready = 1 WHERE owner = ? AND id = ?").bind(owner, upload.id).run();
@@ -144,11 +161,13 @@ export const PUT = endpoint(async (req) => {
   projectFor(state, user, project);
   const upload = await workshopUpload(requiredText(params.get("id"), "上傳識別碼"), project, user.role);
   if (upload.ready) return json({ ready: true });
+  const partBytes = partSize(upload);
+  if (upload.r2_key && !bucket) throw new HttpError(503, "原檔儲存服務暫時無法使用");
   const part = Number(params.get("part") ?? NaN);
-  if (!Number.isSafeInteger(part) || part < 0 || part >= Math.ceil(upload.bytes / workshopPartBytes)) {
+  if (!Number.isSafeInteger(part) || part < 0 || part >= Math.ceil(upload.bytes / partBytes)) {
     throw new HttpError(400, "檔案分段編號不正確");
   }
-  const expected = Math.min(workshopPartBytes, upload.bytes - part * workshopPartBytes);
+  const expected = Math.min(partBytes, upload.bytes - part * partBytes);
   if (!req.body || Number(req.headers.get("content-length") ?? expected) !== expected) throw new HttpError(400, "分段容量不正確");
   const reader = req.body.getReader();
   const bytes = Buffer.alloc(expected);
@@ -182,7 +201,8 @@ export const PUT = endpoint(async (req) => {
         },
         customMetadata: { owner, uploadId: upload.id, sha: upload.sha },
       });
-      etag = obj?.etag ?? "single";
+      if (!obj) throw new HttpError(503, "R2 未確認檔案已保存");
+      etag = obj.etag;
     }
     await db.prepare(
       "INSERT INTO workshop_upload_parts (owner, upload_id, part, bytes, etag) VALUES (?, ?, ?, '', ?) " +

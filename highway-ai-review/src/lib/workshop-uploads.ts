@@ -1,10 +1,9 @@
 import { publicWorkshop } from "./demo-auth";
 import { HttpError } from "./http";
-import { onlineTestEnabled } from "./online-test";
 import { normalizeEvidenceText, type IndexedPage } from "./pdf-index";
 import { r2Bucket, servePdfFromR2 } from "./r2-storage";
 import { d1, requireWorkshop, type NewFile } from "./storage";
-import { workshopPartBytes } from "./workshop-upload-protocol";
+import { legacyD1PartBytes } from "./workshop-upload-protocol";
 
 export interface WorkshopUpload {
   id: string;
@@ -18,15 +17,14 @@ export interface WorkshopUpload {
 }
 
 export function chunkedUploadEnabled() {
-  if (publicWorkshop()) return true;
-  return process.env.DEMO_STORAGE === "d1" && (Boolean(r2Bucket()) || onlineTestEnabled());
+  return publicWorkshop();
 }
 
 export function workshopUploads() {
   if (!chunkedUploadEnabled()) throw new HttpError(404, "此環境未啟用分段上傳");
   const db = d1();
   if (!db) throw new Error("Chunked upload requires D1");
-  return { db, owner: publicWorkshop() ? requireWorkshop() : "site", bucket: r2Bucket() };
+  return { db, owner: requireWorkshop(), bucket: r2Bucket() };
 }
 
 export async function workshopUpload(id: string, project: string, role: string) {
@@ -95,7 +93,8 @@ export async function serveWorkshopUpload(req: Request, fileId: string) {
   }
   if (!upload) return null;
 
-  if (upload.r2_key && bucket) {
+  if (upload.r2_key) {
+    if (!bucket) throw new HttpError(503, "原檔儲存服務暫時無法使用");
     return servePdfFromR2(req, bucket, upload.r2_key);
   }
 
@@ -124,8 +123,8 @@ export async function serveWorkshopUpload(req: Request, fileId: string) {
     headers.set("Content-Range", "bytes " + start + "-" + end + "/" + upload.bytes);
   }
   headers.set("Content-Length", String(end - start + 1));
-  const lastPart = Math.floor(end / workshopPartBytes);
-  let nextPart = Math.floor(start / workshopPartBytes);
+  const lastPart = Math.floor(end / legacyD1PartBytes);
+  let nextPart = Math.floor(start / legacyD1PartBytes);
   let fetched: { part: number; bytes: string }[] = [];
   const body = new ReadableStream<Uint8Array>({
     async pull(controller) {
@@ -137,7 +136,7 @@ export async function serveWorkshopUpload(req: Request, fileId: string) {
       }
       const current = fetched.shift();
       if (!current || current.part !== nextPart) throw new Error("Workshop file chunk missing");
-      const offset = nextPart * workshopPartBytes;
+      const offset = nextPart * legacyD1PartBytes;
       const data = Buffer.from(current.bytes, "base64");
       controller.enqueue(data.subarray(Math.max(0, start - offset), Math.min(data.length, end - offset + 1)));
       if (nextPart++ === lastPart) controller.close();
