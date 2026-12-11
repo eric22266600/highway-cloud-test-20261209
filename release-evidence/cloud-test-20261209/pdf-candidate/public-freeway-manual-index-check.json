@@ -1,0 +1,15 @@
+{
+  "originalBytes": 8499596,
+  "originalPages": 206,
+  "structuralMs": 6696,
+  "originalSha256": "df8b4ddeea2204d8511325c9e71343b80bb4270379c6a15385757e0251bdfdd6",
+  "excerptBytes": 1565157,
+  "excerptPages": 36,
+  "pageMs": 33,
+  "indexMs": 994,
+  "readablePages": 36,
+  "columnChecks": 22,
+  "candidates": 22,
+  "crossPageCandidates": 10,
+  "omitted": 6
+}

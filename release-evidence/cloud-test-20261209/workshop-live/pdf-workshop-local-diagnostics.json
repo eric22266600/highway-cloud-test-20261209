@@ -1,0 +1,36 @@
+[
+  {
+    "file": "tunnel_rules_pages.pdf",
+    "size": 409391,
+    "sha256": "460e47fa75aeee19ab4e8374d04f2722542274f1291a0f8f55b873a352cd651f",
+    "pages": 6,
+    "structure": "PASS",
+    "old12PageRejected": false,
+    "old512KiBRejected": false,
+    "textPages": 6,
+    "candidates": 4,
+    "crossPage": 1,
+    "omitted": 1
+  },
+  {
+    "file": "隧道養護手冊11510_定期檢查原文摘頁.pdf",
+    "size": 434021,
+    "sha256": "216358a09c79308709da042b84e422dc37d36071c8caf2eba3f4adda6edeaccf",
+    "pages": 6,
+    "structure": "PDF_ACTIVE_CONTENT",
+    "entry": "EmbeddedFile"
+  },
+  {
+    "file": "第六章_隧道(修正2版)_20261002 (2).pdf",
+    "size": 1140444,
+    "sha256": "0f053c53dfe1fba40b7c5d85647f2502b611ea3a840c817fc2c84267a2113b63",
+    "pages": 36,
+    "structure": "PASS",
+    "old12PageRejected": true,
+    "old512KiBRejected": true,
+    "textPages": 36,
+    "candidates": 27,
+    "crossPage": 13,
+    "omitted": 3
+  }
+]

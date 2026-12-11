@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "synthetic-review-v1",
+  "corpusSha256": "37509bbb89b26540bf2ce770dc72fc063b1cf0dbb64c47fd727a144afb76aa18",
+  "source": "offline-fixture",
+  "attempts": [
+    {
+      "caseId": "clean-boundary",
+      "status": "completed",
+      "durationMs": 100,
+      "findings": [
+        {
+          "findingId": "cb-green",
+          "issueKey": null,
+          "clauseId": "E-C04",
+          "vendorPage": 1,
+          "riskLevel": "GREEN",
+          "description": "離線測試向量：工期值位於允許上限。"
+        }
+      ]
+    },
+    {
+      "caseId": "low-strength-frequency",
+      "status": "completed",
+      "durationMs": 420,
+      "findings": [
+        {
+          "findingId": "lf-pier",
+          "issueKey": "strength.pier",
+          "clauseId": "E-C01",
+          "vendorPage": 2,
+          "riskLevel": "RED",
+          "description": "離線測試向量：橋墩柱 245，低於 280。"
+        },
+        {
+          "findingId": "lf-duplicate",
+          "issueKey": "strength.pier",
+          "clauseId": "E-C01",
+          "vendorPage": 2,
+          "riskLevel": "RED",
+          "description": "離線測試向量：重複回報橋墩柱。"
+        },
+        {
+          "findingId": "lf-rebar",
+          "issueKey": "rebar.interval",
+          "clauseId": "E-C01",
+          "vendorPage": 3,
+          "riskLevel": "YELLOW",
+          "description": "離線測試向量：每 250 公噸抽驗一組，故意引用錯誤條款。"
+        }
+      ]
+    },
+    {
+      "caseId": "missing-calibration",
+      "status": "completed",
+      "durationMs": 320,
+      "findings": [
+        {
+          "findingId": "mc-absent",
+          "issueKey": "calibration.certificate",
+          "clauseId": "E-C06",
+          "vendorPage": 0,
+          "riskLevel": "RED",
+          "description": "離線測試向量：整份找不到校正證明。"
+        }
+      ]
+    },
+    {
+      "caseId": "schedule-offset",
+      "status": "completed",
+      "durationMs": 280,
+      "findings": [
+        {
+          "findingId": "so-printed-page",
+          "issueKey": "schedule.days",
+          "clauseId": "E-C04",
+          "vendorPage": 1,
+          "riskLevel": "RED",
+          "description": "離線測試向量：工期 240 日，故意使用印刷頁碼。"
+        }
+      ]
+    },
+    {
+      "caseId": "curing-missing-plan",
+      "status": "failed",
+      "durationMs": 700,
+      "errorCode": "offline-test-timeout"
+    },
+    {
+      "caseId": "clean-decoy",
+      "status": "completed",
+      "durationMs": 90,
+      "findings": [
+        {
+          "findingId": "cd-error",
+          "issueKey": "rebar.interval",
+          "clauseId": "E-C02",
+          "vendorPage": 1,
+          "riskLevel": "RED",
+          "description": "離線測試向量：誤把庫存容量當成抽驗間隔。"
+        }
+      ]
+    },
+    {
+      "caseId": "two-strength-locations",
+      "status": "completed",
+      "durationMs": 380,
+      "findings": [
+        {
+          "findingId": "ts-cap",
+          "issueKey": "strength.cap",
+          "clauseId": "E-C02",
+          "vendorPage": 2,
+          "riskLevel": "RED",
+          "description": "離線測試向量：檢出帽梁不足，故意引用錯誤條款與頁碼。"
+        },
+        {
+          "findingId": "ts-duplicate",
+          "issueKey": "strength.cap",
+          "clauseId": "E-C01",
+          "vendorPage": 3,
+          "riskLevel": "RED",
+          "description": "離線測試向量：帽梁重複項。"
+        }
+      ]
+    }
+  ]
+}

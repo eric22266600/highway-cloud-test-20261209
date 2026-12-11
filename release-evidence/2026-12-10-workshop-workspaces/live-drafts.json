@@ -1,0 +1,42 @@
+[
+  {
+    "version": "D1",
+    "status": "workers-ai",
+    "prompt": "workers-ai-evidence-v3",
+    "latency_ms": 3139,
+    "risk": "RED",
+    "physical_page": 2,
+    "reason": "Workers AI 判定內容或數值不符，請核對適用條件及原文。",
+    "quote": "公開規範驗收用｜全合成工程報告 夜間經常巡查 虛構場址與觀測｜測試資料｜實體頁 2 本月夜間經常巡查共執行 0 次，照明、標誌、標線設施均未安排夜間巡視。"
+  },
+  {
+    "version": "D2",
+    "status": "pending",
+    "prompt": "workers-ai-evidence-v3",
+    "latency_ms": 2753,
+    "risk": "YELLOW",
+    "physical_page": 0,
+    "reason": "AI 判定資料不足或適用性待確認，請人工覆核。",
+    "quote": null
+  },
+  {
+    "version": "D3",
+    "status": "pending",
+    "prompt": "workers-ai-evidence-v3",
+    "latency_ms": 2424,
+    "risk": "YELLOW",
+    "physical_page": 0,
+    "reason": "AI 判定資料不足或適用性待確認，請人工覆核。",
+    "quote": null
+  },
+  {
+    "version": "D4",
+    "status": "pending",
+    "prompt": "workers-ai-evidence-v3",
+    "latency_ms": 2714,
+    "risk": "YELLOW",
+    "physical_page": 0,
+    "reason": "AI 判定資料不足或適用性待確認，請人工覆核。",
+    "quote": null
+  }
+]

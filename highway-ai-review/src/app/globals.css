@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #f6f8fb;
+  --color-surface-dim: #dfe4ec;
+  --color-surface-bright: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f8fafc;
+  --color-surface-container: #f0f3f8;
+  --color-surface-container-high: #eaf0f6;
+  --color-surface-container-highest: #e0e7ef;
+  --color-on-surface: #182230;
+  --color-on-surface-variant: #334155;
+  --color-inverse-surface: #253247;
+  --color-inverse-on-surface: #f8fafc;
+  --color-outline: #58677b;
+  --color-outline-variant: #b8c2ce;
+  --color-border-subtle: #d8e0ea;
+
+  --color-primary: #1e4c86;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #254f82;
+  --color-on-primary-container: #ffffff;
+  --color-primary-fixed: #e7f0fc;
+  --color-primary-fixed-dim: #bcd1e9;
+  --color-on-primary-fixed: #16385f;
+  --color-on-primary-fixed-variant: #254f82;
+  --color-secondary: #4b5b70;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e9eef4;
+  --color-on-secondary-container: #334155;
+  --color-secondary-fixed: #e9eef4;
+  --color-on-secondary-fixed: #334155;
+  --color-tertiary: #a32028;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #a32028;
+  --color-on-tertiary-container: #ffffff;
+  --color-tertiary-fixed: #fce8e8;
+  --color-on-tertiary-fixed: #861c23;
+  --color-on-tertiary-fixed-variant: #a32028;
+  --color-ochre: #b37815;
+  --color-ochre-dark: #7a4d08;
+
+  --font-sans: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --font-serif: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --font-mono: Consolas, ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+  }
+
+  :is(button, a, select, input, textarea, summary):focus-visible {
+    outline: 2px solid #346caa;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .review-control, .review-icon, .review-nav {
+    @apply inline-flex min-h-8 items-center gap-1.5 rounded-md border border-border-subtle bg-white px-2.5 py-1 text-sm font-medium text-on-surface;
+  }
+
+  .review-control:where(button, a):hover, .review-icon:hover, .review-nav:hover {
+    @apply bg-surface-container-low;
+  }
+
+  .review-control:disabled, .review-icon:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .review-icon {
+    @apply size-9 justify-center p-0;
+  }
+
+  .review-control.review-primary {
+    @apply border-primary bg-primary text-white hover:bg-primary-container;
+  }
+
+  .review-control.review-selected, .review-item[aria-pressed="true"], .review-nav[aria-current="page"] {
+    @apply border-primary-fixed-dim bg-primary-fixed text-on-primary-fixed;
+  }
+
+  .review-nav {
+    @apply gap-2 border-transparent px-2.5 py-2;
+  }
+
+  .review-item {
+    @apply cursor-pointer border-transparent hover:bg-surface-container-low;
+  }
+
+  .review-textarea {
+    @apply min-w-0 rounded-md border border-outline-variant bg-white px-2.5 py-2 text-sm;
+  }
+
+  .review-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-pdf-frame {
+    height: clamp(25rem, 64vh, 58rem);
+  }
+
+  .review-pdf-reader:fullscreen {
+    @apply flex h-full w-full rounded-none border-0 bg-white;
+  }
+
+  .review-pdf-reader:fullscreen .review-pdf-stage {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .review-pdf-reader:fullscreen .review-pdf-frame {
+    flex: 1;
+    height: 100%;
+    min-height: 20rem;
+  }
+
+  @media (min-width: 900px) {
+    .review-workbench {
+      grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+    }
+
+    .review-item-list {
+      position: sticky;
+      top: 4.25rem;
+    }
+
+    .review-item-scroll {
+      max-height: calc(100dvh - 8rem);
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+  }
+}

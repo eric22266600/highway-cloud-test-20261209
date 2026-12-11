@@ -1,0 +1,139 @@
+{
+  "at": "2026-12-09T03:40:28.418Z",
+  "host": "https://highway-ai-review-test.eric22660.workers.dev",
+  "browser": "Edge InPrivate context",
+  "checks": {
+    "rolesOriginAndLockedV1": "PASS",
+    "humanReviewAndBothExports": "PASS",
+    "returnForRevision": "PASS",
+    "realAiV2AndVersionDiff": "PASS",
+    "insufficientEvidence": "PASS"
+  },
+  "projectId": "LOCAL-e56e3708-071d-400e-8ee3-5de877f2703e",
+  "priorHumanAdoption": true,
+  "v1": {
+    "rows": [
+      {
+        "id": "V-P01",
+        "risk": "RED",
+        "page": 1,
+        "kind": "located",
+        "quote": "合成文件審查評估資料 合成送審文件 01 護欄與照度 第一工區護欄立柱中心間距為 2.10 公尺。"
+      },
+      {
+        "id": "V-P02",
+        "risk": "RED",
+        "page": 1,
+        "kind": "located",
+        "quote": "夜間導引標誌照度實測為 50 lux。"
+      },
+      {
+        "id": "V-P03",
+        "risk": "GREEN",
+        "page": 2,
+        "kind": "located",
+        "quote": "合成文件審查評估資料 合成送審文件 01 工期及現場作業 本計畫施工工期為 120 日曆天。"
+      }
+    ],
+    "meta": {
+      "model": "@cf/qwen/qwen3.8-27b",
+      "attempts": 3,
+      "latency_ms": 13062,
+      "total_tokens": 882,
+      "document_sha256": "eeb0092174a9e330b5da906e706bb5a20d94c764c20733401a7f52e88e40ca4c",
+      "prompt_version": "workers-ai-evidence-v1",
+      "validator_version": "page-quote-attachment-v2"
+    }
+  },
+  "csvBytes": 791,
+  "docxBytes": 10352,
+  "v2Attempts": [
+    {
+      "status": "workers-ai"
+    }
+  ],
+  "v2": {
+    "rows": [
+      {
+        "id": "V-P01",
+        "risk": "GREEN",
+        "page": 2,
+        "kind": "located",
+        "quote": "合成文件審查評估資料 合成送審文件 02 護欄與照度 第一工區護欄立柱中心間距為 180 公分。"
+      },
+      {
+        "id": "V-P02",
+        "risk": "RED",
+        "page": 2,
+        "kind": "located",
+        "quote": "夜間導引標誌照度實測為 55 lux。"
+      },
+      {
+        "id": "V-P03",
+        "risk": "RED",
+        "page": 3,
+        "kind": "located",
+        "quote": "合成文件審查評估資料 合成送審文件 02 施工工期 本計畫施工工期為 105 日曆天。"
+      }
+    ],
+    "meta": {
+      "model": "@cf/qwen/qwen3.8-27b",
+      "attempts": 3,
+      "latency_ms": 6691,
+      "total_tokens": 875,
+      "document_sha256": "2e95b0dd561a423f873c4d733059bed599d5e7fa4c92ce5386d4db80758d07e9",
+      "prompt_version": "workers-ai-evidence-v1",
+      "validator_version": "page-quote-attachment-v2"
+    }
+  },
+  "changes": [
+    {
+      "diff_id": "DIF-17c3c745-3ce3-4b33-9f95-7292455169cc",
+      "from_version_id": "VER-102eefad-6ae1-4493-a4b7-8910d9732d1b",
+      "to_version_id": "VER-10ae8862-0304-4bcf-b537-cee83aa7adb7",
+      "ref_finding_id": "FND-020b2202-55d7-41ce-8e50-fa004147bc70",
+      "fix_status": "FIXED",
+      "diff_summary": "新版的逐條預審及核驗引文顯示此條款已修正。",
+      "before": {
+        "page": 1,
+        "quote": "合成文件審查評估資料 合成送審文件 01 護欄與照度 第一工區護欄立柱中心間距為 2.10 公尺。"
+      },
+      "after": {
+        "page": 2,
+        "quote": "合成文件審查評估資料 合成送審文件 02 護欄與照度 第一工區護欄立柱中心間距為 180 公分。"
+      }
+    },
+    {
+      "diff_id": "DIF-31d5290c-d2b0-48b1-b0e1-f4fa3c47a836",
+      "from_version_id": "VER-102eefad-6ae1-4493-a4b7-8910d9732d1b",
+      "to_version_id": "VER-10ae8862-0304-4bcf-b537-cee83aa7adb7",
+      "ref_finding_id": "FND-964ae4de-8369-40db-9bf1-2a6f11b3530d",
+      "fix_status": "UNFIXED",
+      "diff_summary": "新版的逐條預審及核驗引文仍顯示此條款不符。",
+      "before": {
+        "page": 1,
+        "quote": "夜間導引標誌照度實測為 50 lux。"
+      },
+      "after": {
+        "page": 2,
+        "quote": "夜間導引標誌照度實測為 55 lux。"
+      }
+    },
+    {
+      "diff_id": "DIF-3e875aa4-d4dd-40de-b28e-1e5ec7ea89eb",
+      "from_version_id": "VER-102eefad-6ae1-4493-a4b7-8910d9732d1b",
+      "to_version_id": "VER-10ae8862-0304-4bcf-b537-cee83aa7adb7",
+      "ref_finding_id": "NONE",
+      "fix_status": "UNAUTHORIZED_EDIT",
+      "diff_summary": "非前版已採納意見範圍，兩版引文有差異且新版預審判為不符，請核對是否經授權。",
+      "before": {
+        "page": 2,
+        "quote": "合成文件審查評估資料 合成送審文件 01 工期及現場作業 本計畫施工工期為 120 日曆天。"
+      },
+      "after": {
+        "page": 3,
+        "quote": "合成文件審查評估資料 合成送審文件 02 施工工期 本計畫施工工期為 105 日曆天。"
+      }
+    }
+  ]
+}

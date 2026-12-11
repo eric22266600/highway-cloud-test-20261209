@@ -1,0 +1,36 @@
+{
+  "corpusId": "synthetic-version-pair-v1",
+  "contract": { "title": "合成護欄計畫契約", "pageTitles": ["施工及查驗條件"] },
+  "clauses": [
+    { "clauseId": "V-P01", "physicalPage": 1, "text": "護欄立柱中心間距不得大於 1.80 公尺。" },
+    { "clauseId": "V-P02", "physicalPage": 1, "text": "夜間導引標誌照度不得低於 60 lux。" },
+    { "clauseId": "V-P03", "physicalPage": 1, "text": "本合成計畫的約定工期為 120 日曆天。" }
+  ],
+  "documents": [
+    {
+      "caseId": "ordinary-v1",
+      "pages": [
+        { "label": "1", "title": "護欄與照度", "lines": [
+          "第一工區護欄立柱中心間距為 2.10 公尺。",
+          "夜間導引標誌照度實測為 50 lux。"
+        ] },
+        { "label": "2", "title": "工期及現場作業", "lines": [
+          "本計畫施工工期為 120 日曆天。",
+          "工區每日收工前清除工具並巡視施工區域。"
+        ] }
+      ]
+    },
+    {
+      "caseId": "ordinary-v2",
+      "pages": [
+        { "label": null, "title": "新版封面", "lines": ["本版調整章節編排，正文自下一張開始。"] },
+        { "label": "1", "title": "護欄與照度", "lines": [
+          "第一工區護欄立柱中心間距為 180 公分。",
+          "夜間導引標誌照度實測為 55 lux。",
+          "工區每日收工前清除工具並巡視施工區域。"
+        ] },
+        { "label": "2", "title": "施工工期", "lines": ["本計畫施工工期為 105 日曆天。"] }
+      ]
+    }
+  ]
+}

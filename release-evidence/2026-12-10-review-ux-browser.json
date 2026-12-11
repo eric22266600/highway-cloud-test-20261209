@@ -1,0 +1,46 @@
+{
+  "environment": "Edge InPrivate / OpenNext Workerd preview / isolated D1",
+  "project": "公開養路巡查｜線上實測 ceac391b",
+  "results": [
+    {
+      "width": 1366,
+      "height": 768,
+      "checks": {
+        "v1ReadOnlyCitation": "PASS",
+        "responsiveLayout": "PASS",
+        "collapseNavigation": "PASS",
+        "pdfModesZoomAndFullscreen": "PASS",
+        "v2DifferenceAndSourceVerification": "PASS",
+        "manualReviewAndWordContent": "PASS",
+        "dismissAndCreateFinding": "PASS",
+        "contractAndVersionHistoryNavigation": "PASS"
+      },
+      "dimensions": {
+        "outsideOverflow": 0,
+        "list": 267.8036193847656,
+        "work": 803.4298706054688,
+        "share": 0.25,
+        "readerHeight": 491.70477294921875
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "checks": {
+        "v1ReadOnlyCitation": "PASS",
+        "responsiveLayout": "PASS",
+        "collapseNavigation": "PASS",
+        "pdfModesZoomAndFullscreen": "PASS",
+        "v2DifferenceAndSourceVerification": "PASS",
+        "contractAndVersionHistoryNavigation": "PASS"
+      },
+      "dimensions": {
+        "outsideOverflow": 0,
+        "list": 406.3198547363281,
+        "work": 1218.9786376953125,
+        "share": 0.25,
+        "readerHeight": 691.2474365234375
+      }
+    }
+  ]
+}

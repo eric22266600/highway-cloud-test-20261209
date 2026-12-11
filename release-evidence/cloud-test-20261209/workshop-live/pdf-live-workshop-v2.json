@@ -1,0 +1,42 @@
+{
+  "environment": "Cloudflare production test Worker / Edge InPrivate",
+  "case": "公開養路巡查｜線上實測 ceac391b",
+  "file": {
+    "bytes": 10161978,
+    "pages": 66,
+    "sha256": "baa360b3308f8666e2364ff8c8dff5cf9514f373c1817003e3fba713554369f5",
+    "expected": "R3 從紅燈改為綠燈，V2 實體頁 2 為修正證據。"
+  },
+  "checks": {
+    "engineerRejectV1": "PASS",
+    "realAiV2Correction": "PASS",
+    "lockedV1V2AndRealEvidenceDiff": "PASS"
+  },
+  "model": {
+    "model": "@cf/qwen/qwen3.8-27b",
+    "attempts": 1,
+    "latency_ms": 10397,
+    "total_tokens": 1577,
+    "document_sha256": "baa360b3308f8666e2364ff8c8dff5cf9514f373c1817003e3fba713554369f5",
+    "prompt_version": "workers-ai-evidence-v2",
+    "validator_version": "page-quote-attachment-v2"
+  },
+  "repaired": {
+    "risk": "GREEN",
+    "page": 2,
+    "quote": "公開規範驗收用｜全合成工程報告 夜間經常巡查｜修正後 本月夜間經常巡查共執行 1 次，由主管指派的受訓人員完成照明、標誌、標線巡視，並已在國道巡查管理資訊系統填具夜間經常巡查報告表。"
+  },
+  "differences": [
+    {
+      "fix_status": "FIXED",
+      "before": {
+        "page": 2,
+        "quote": "公開規範驗收用｜全合成工程報告 夜間經常巡查 虛構場址與觀測｜測試資料｜實體頁 2 本月夜間經常巡查共執行 0 次，照明、標誌、標線設施均未安排夜間巡視。"
+      },
+      "after": {
+        "page": 2,
+        "quote": "公開規範驗收用｜全合成工程報告 夜間經常巡查｜修正後 本月夜間經常巡查共執行 1 次，由主管指派的受訓人員完成照明、標誌、標線巡視，並已在國道巡查管理資訊系統填具夜間經常巡查報告表。"
+      }
+    }
+  ]
+}

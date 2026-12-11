@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-09T03:44:23.5850982+00:00",
+  "plans": [
+    {
+      "id": "teams_free",
+      "price": 0
+    }
+  ],
+  "resources": [
+    {
+      "worker": "highway-ai-review-test",
+      "route": {
+        "enabled": true,
+        "previews_enabled": false
+      },
+      "active": [
+        {
+          "version_id": "897c6939-42cf-4b23-a511-47a69469c408",
+          "percentage": 100
+        }
+      ],
+      "secretNames": [
+        "DEMO_ACCESS_PASSWORD",
+        "DEMO_ACCESS_USER",
+        "DEMO_SESSION_SECRET"
+      ],
+      "databases": [
+        {
+          "name": "DEMO_DB",
+          "id": "e0c45563-1095-481d-a296-466b02f3a4e7"
+        }
+      ]
+    },
+    {
+      "worker": "highway-ai-review-demo",
+      "route": {
+        "enabled": true,
+        "previews_enabled": false
+      },
+      "active": [
+        {
+          "version_id": "f8928b43-8478-4976-a72a-11512dbf73f6",
+          "percentage": 100
+        }
+      ],
+      "secretNames": [
+        "DEMO_ACCESS_PASSWORD",
+        "DEMO_ACCESS_USER",
+        "DEMO_SESSION_SECRET"
+      ],
+      "databases": [
+        {
+          "name": "DEMO_DB",
+          "id": "b3c79072-e504-4288-983d-0e9661f267b1"
+        }
+      ]
+    }
+  ]
+}

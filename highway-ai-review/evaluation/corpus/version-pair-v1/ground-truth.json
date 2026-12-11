@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "synthetic-version-pair-v1",
+  "corpusSha256": "581998d5cb1cd5425161e9431e495dff3b1d7c190ddb8e06761c82869107733a",
+  "review": { "state": "draft" },
+  "cases": [
+    { "caseId": "ordinary-v1", "defects": [
+      { "issueKey": "rail.spacing", "clauseIds": ["V-P01"], "pages": [1],
+        "evidence": "第一工區護欄立柱中心間距為 2.10 公尺。", "rationale": "2.10 公尺超過 1.80 公尺上限。" },
+      { "issueKey": "sign.illumination", "clauseIds": ["V-P02"], "pages": [1],
+        "evidence": "夜間導引標誌照度實測為 50 lux。", "rationale": "50 lux 低於 60 lux。" }
+    ] },
+    { "caseId": "ordinary-v2", "defects": [
+      { "issueKey": "sign.illumination", "clauseIds": ["V-P02"], "pages": [2],
+        "evidence": "夜間導引標誌照度實測為 55 lux。", "rationale": "55 lux 仍低於 60 lux。" },
+      { "issueKey": "schedule.duration", "clauseIds": ["V-P03"], "pages": [3],
+        "evidence": "本計畫施工工期為 105 日曆天。", "rationale": "合成契約的工期為 120 日曆天。" }
+    ] }
+  ],
+  "versionComparison": {
+    "fixed": { "clauseId": "V-P01", "beforePage": 1, "afterPage": 2, "reason": "180 公分等於 1.80 公尺。" },
+    "unfixed": { "clauseId": "V-P02", "beforePage": 1, "afterPage": 2 },
+    "outsidePreviousFindings": { "clauseId": "V-P03", "beforePage": 2, "afterPage": 3 },
+    "layoutOnly": { "text": "工區每日收工前清除工具並巡視施工區域。", "beforePage": 2, "afterPage": 2 }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "environment": "Cloudflare / Edge",
+  "projectName": "工作坊展示｜養路巡查送審 154f4cc1",
+  "vendor": "workshop-154f4cc1@example.test",
+  "checks": {
+    "workshopDownload": "PASS",
+    "blankWorkspace": "PASS",
+    "contract": "PASS",
+    "internalDocumentIsolation": "PASS",
+    "D1HiddenAndGrounded": "PASS",
+    "correctionStarting": "PASS"
+  },
+  "workspaceId": "WS-d1bb7735-a2b5-4300-9a0b-0c3ec218bf31",
+  "projectId": "LOCAL-f2dadfdf-2da0-4854-9d8d-2cf7d01f5709",
+  "extractedCandidates": 8,
+  "clause": {
+    "document_type": "manual",
+    "document_revision": "112 年 9 月版",
+    "reference_audience": "vendor",
+    "clause_id": "CLS-9d285bc1-885a-4235-a9c1-ba078c08350f",
+    "project_id": "LOCAL-f2dadfdf-2da0-4854-9d8d-2cf7d01f5709",
+    "doc_name": "01-公開規範-養路巡查",
+    "drive_file_id": "pdf-cadf99ec-8e1f-4b36-8fd6-d82341c228c4",
+    "allow_ai_reference": true,
+    "clause_number": "夜間經常巡查頻率與報告要求",
+    "content_text": "2. 夜間經常巡查： 每月至少 1 次，原則同日間經常巡查方式，其著重於照明、標誌、標線等設施之 巡視，由養護單位正(副)主管指派工程司或經訓練之人員辦理，夜間經常巡查應於 『國道巡查管理資訊系統』中填具「夜間經常巡查報告表」(表 2-2)，供後續追蹤 管考。",
+    "page_number": 1
+  },
+  "internalClause": {
+    "document_type": "sop",
+    "document_revision": "展示第 1 版",
+    "reference_audience": "agency",
+    "application_conditions": "機關承辦人，限機關收文程序",
+    "clause_id": "CLS-9efc09a5-5f9a-44c9-acfc-f6789786d3e6",
+    "project_id": "LOCAL-f2dadfdf-2da0-4854-9d8d-2cf7d01f5709",
+    "doc_name": "02-合成SOP-機關內部程序",
+    "drive_file_id": "pdf-acffdb7b-1635-4882-bd7c-f06c848ffd93",
+    "allow_ai_reference": false,
+    "clause_number": "收文登錄時限",
+    "content_text": "第一條 機關承辦人應於收件後兩個工作日內登錄收文。 系統維護期間，得於服務恢復後補登。 本文件適用於機關承辦人，不構成廠商契約義務。",
+    "page_number": 1
+  },
+  "D1": {
+    "sha256": "c43006fcdd14223967e6da90637a98f368a8ed08ea2e613657a5c1a3dad3d919",
+    "bytes": 10120785,
+    "pages": 66,
+    "risk": "RED",
+    "physicalPage": 2,
+    "quote": "公開規範驗收用｜全合成工程報告 夜間經常巡查 虛構場址與觀測｜測試資料｜實體頁 2 本月夜間經常巡查共執行 0 次，照明、標誌、標線設施均未安排夜間巡視。",
+    "model": "@cf/qwen/qwen3.8-27b",
+    "promptVersion": "workers-ai-evidence-v3"
+  },
+  "previousFailures": [
+    {
+      "stage": "correction",
+      "location": "at write (file:///C:/%E6%9C%AC%E6%A9%9F%E8%B3%87%E6%96%99/highway-cloud-test-20261209/repo/highway-ai-review/scripts/review-flow-browser.mjs:115:10)",
+      "message": "/api/submissions/precheck 伺服器未傳回 JSON\n\n503 !== 201\n"
+    },
+    {
+      "stage": "correction",
+      "location": "at precheck (file:///C:/%E6%9C%AC%E6%A9%9F%E8%B3%87%E6%96%99/highway-cloud-test-20261209/repo/highway-ai-review/scripts/review-flow-browser.mjs:177:10)",
+      "message": "Expected values to be strictly equal:\n\n'D3' !== 'D1'\n"
+    }
+  ],
+  "pendingDrafts": [
+    "D3"
+  ],
+  "failure": {
+    "stage": "correction",
+    "location": "at precheck (file:///C:/%E6%9C%AC%E6%A9%9F%E8%B3%87%E6%96%99/highway-cloud-test-20261209/repo/highway-ai-review/scripts/review-flow-browser.mjs:218:10)",
+    "message": "原檔已保存。未得到可核驗的原文與條款關聯，請人工確認。\n+ actual - expected\n\n+ 'pending'"
+  }
+}

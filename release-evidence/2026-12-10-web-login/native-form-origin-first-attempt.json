@@ -1,0 +1,13 @@
+{
+  "origin": "https://highway-ai-review-test.eric22660.workers.dev",
+  "candidate": "380e4e76-7f7d-4d0b-aa1f-d242a3c73f93",
+  "browser": "Microsoft Edge / 新瀏覽器工作階段",
+  "checks": [
+    "匿名首頁進入網頁表單"
+  ],
+  "loginPostOrigin": "null",
+  "failure": {
+    "stage": "錯誤帳密與受保護資源",
+    "detail": "Expected values to be strictly equal:\n\n403 !== 401\n"
+  }
+}

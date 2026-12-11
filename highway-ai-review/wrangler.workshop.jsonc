@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "highway-ai-review-workshop",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "HIGHWAY_MODE": "demo",
+    "DEMO_STORAGE": "d1",
+    "DEMO_ALLOW_RESET": "false",
+    "DEMO_ALLOW_GEMINI": "false",
+    "HIGHWAY_ONLINE_TEST": "true",
+    "HIGHWAY_ONLINE_HOST": "highway-ai-review-workshop.eric22660.workers.dev",
+    "HIGHWAY_PUBLIC_WORKSHOP": "true",
+    "WORKSHOP_STAGING": "true"
+  },
+  "d1_databases": [
+    {
+      "binding": "DEMO_DB",
+      "database_name": "highway-ai-review-workshop",
+      "database_id": "27cec5ae-31ee-46ee-a8b7-f716fe902d78",
+      "migrations_dir": "migrations-workshop"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}

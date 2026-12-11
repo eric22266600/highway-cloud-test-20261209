@@ -1,0 +1,106 @@
+{
+  "environment": "Local Workerd / Workers AI / Edge",
+  "projectName": "工作坊展示｜養路巡查送審 4502864e",
+  "vendor": "workshop-4502864e@example.test",
+  "checks": {
+    "workshopDownload": "PASS",
+    "blankWorkspace": "PASS",
+    "contract": "PASS",
+    "internalDocumentIsolation": "PASS",
+    "D1HiddenAndGrounded": "PASS",
+    "D2ImprovementAndV1": "PASS",
+    "1366x768": {
+      "share": 0.24999556295351352,
+      "overflow": 0,
+      "pdfHeight": 491.70477294921875
+    },
+    "manualReviewExportReturn": "PASS",
+    "1920x1080": {
+      "share": 0.24999706615639883,
+      "overflow": 0,
+      "pdfHeight": 691.2474365234375
+    },
+    "V2RetentionAndHumanVerification": "PASS",
+    "disputeAndNonAdoption": "PASS",
+    "authorizationAndIsolation": "PASS",
+    "vendorDownload": "PASS",
+    "dragAndRemoveFromQueue": "PASS",
+    "historicalRecordsPreserved": "PASS"
+  },
+  "workspaceId": "WS-65d6cc75-8eb6-4c5b-af2b-fa8580abcdfd",
+  "projectId": "LOCAL-5bfc79f1-a3da-4f0b-962c-12a49107a750",
+  "extractedCandidates": 8,
+  "clause": {
+    "document_type": "manual",
+    "document_revision": "112 年 9 月版",
+    "reference_audience": "vendor",
+    "clause_id": "CLS-c93fe9fd-bcd6-4ee0-a889-637a535ca239",
+    "project_id": "LOCAL-5bfc79f1-a3da-4f0b-962c-12a49107a750",
+    "doc_name": "01-公開規範-養路巡查",
+    "drive_file_id": "pdf-356d3976-155b-416b-80e5-4f9f136e8566",
+    "allow_ai_reference": true,
+    "clause_number": "夜間經常巡查頻率與報告要求",
+    "content_text": "2. 夜間經常巡查： 每月至少 1 次，原則同日間經常巡查方式，其著重於照明、標誌、標線等設施之 巡視，由養護單位正(副)主管指派工程司或經訓練之人員辦理，夜間經常巡查應於 『國道巡查管理資訊系統』中填具「夜間經常巡查報告表」(表 2-2)，供後續追蹤 管考。",
+    "page_number": 1
+  },
+  "internalClause": {
+    "document_type": "sop",
+    "document_revision": "展示第 1 版",
+    "reference_audience": "agency",
+    "application_conditions": "機關承辦人，限機關收文程序",
+    "clause_id": "CLS-a8b95636-f89f-49d7-acba-68b6b2e9bd46",
+    "project_id": "LOCAL-5bfc79f1-a3da-4f0b-962c-12a49107a750",
+    "doc_name": "02-合成SOP-機關內部程序",
+    "drive_file_id": "pdf-15aad3f0-fdc7-4465-a0b5-f5a515540236",
+    "allow_ai_reference": false,
+    "clause_number": "收文登錄時限",
+    "content_text": "第一條 機關承辦人應於收件後兩個工作日內登錄收文。 系統維護期間，得於服務恢復後補登。 本文件適用於機關承辦人，不構成廠商契約義務。",
+    "page_number": 1
+  },
+  "D1": {
+    "sha256": "c43006fcdd14223967e6da90637a98f368a8ed08ea2e613657a5c1a3dad3d919",
+    "bytes": 10120785,
+    "pages": 66,
+    "risk": "RED",
+    "physicalPage": 2,
+    "quote": "公開規範驗收用｜全合成工程報告 夜間經常巡查 虛構場址與觀測｜測試資料｜實體頁 2 本月夜間經常巡查共執行 0 次，照明、標誌、標線設施均未安排夜間巡視。",
+    "model": "@cf/qwen/qwen3.8-27b",
+    "promptVersion": "workers-ai-evidence-v3",
+    "aiLatencyMs": 2076
+  },
+  "D2": {
+    "sha256": "b8670b5481de841d686d0440a5265e3c73044fff5c4e38b219a59cecd0b29fbf",
+    "bytes": 10200513,
+    "pages": 66,
+    "risk": "GREEN",
+    "physicalPage": 2,
+    "quote": "工作坊合成文件 夜間經常巡查月報（修正後） 本月夜間經常巡查共執行 1 次，由養護單位正主管 指派完成訓練的工程司，兩人一組攜帶巡查設備 共乘一輛巡查車，依日間經常巡查方式巡視， 實際檢查道路照明、標誌、標線並記錄， 並已於國道巡查管理資訊系統填具夜間經常巡查報告表（表 2-2）。",
+    "model": "@cf/qwen/qwen3.8-27b",
+    "promptVersion": "workers-ai-evidence-v3",
+    "aiLatencyMs": 2029
+  },
+  "D3": {
+    "sha256": "724a7a6acd3eca27fced1aa02817b9dfb4a47a31dfb5912c3d3be7377e0c6fa3",
+    "bytes": 10200882,
+    "pages": 67,
+    "risk": "GREEN",
+    "physicalPage": 2,
+    "quote": "工作坊合成文件 夜間經常巡查月報（修正後） 本月夜間經常巡查共執行 1 次，由養護單位正主管 指派完成訓練的工程司，兩人一組攜帶巡查設備 共乘一輛巡查車，依日間經常巡查方式巡視， 實際檢查道路照明、標誌、標線並記錄， 並已於國道巡查管理資訊系統填具夜間經常巡查報告表（表 2-2）。",
+    "model": "@cf/qwen/qwen3.8-27b",
+    "promptVersion": "workers-ai-evidence-v3",
+    "aiLatencyMs": 2529
+  },
+  "mainSubmissionId": "SUB-137e21df-9401-4ea4-a3ff-30069fbb65b9",
+  "disputeDraft": {
+    "sha256": "c43006fcdd14223967e6da90637a98f368a8ed08ea2e613657a5c1a3dad3d919",
+    "bytes": 10120785,
+    "pages": 66,
+    "risk": "RED",
+    "physicalPage": 2,
+    "quote": "公開規範驗收用｜全合成工程報告 夜間經常巡查 虛構場址與觀測｜測試資料｜實體頁 2 本月夜間經常巡查共執行 0 次，照明、標誌、標線設施均未安排夜間巡視。",
+    "model": "@cf/qwen/qwen3.8-27b",
+    "promptVersion": "workers-ai-evidence-v3",
+    "aiLatencyMs": 2903
+  },
+  "previousFormalVersionsPreserved": 7
+}

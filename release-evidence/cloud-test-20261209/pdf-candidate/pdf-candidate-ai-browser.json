@@ -1,0 +1,39 @@
+{
+  "environment": "Edge / local workerd and D1 / real Workers AI / synthetic PDFs only",
+  "checks": {
+    "realClauseCandidateExtraction": "PASS",
+    "selectedAndImported": "PASS",
+    "realPrecheckAndMissingEvidence": "PASS"
+  },
+  "candidates": [
+    {
+      "page_number": 1,
+      "page_end": 2,
+      "content_text": "第一條 照度條件 使用中標誌照度不得低於 60 lux。 但停用標誌免測。"
+    },
+    {
+      "page_number": 2,
+      "page_end": 2,
+      "content_text": "第二條 護欄間距 護欄立柱中心間距不得大於 1.80 公尺。"
+    },
+    {
+      "page_number": 2,
+      "page_end": 2,
+      "content_text": "第三條 震動量測 應記錄機組加速度實測值。"
+    }
+  ],
+  "model": {
+    "model": "@cf/qwen/qwen3.8-27b",
+    "attempts": 1,
+    "latency_ms": 10880,
+    "total_tokens": 692,
+    "document_sha256": "5270a63ca3d0abb8d30181fd02e62cb31e73a15df20ac322f2f2ae7283855085",
+    "prompt_version": "workers-ai-evidence-v2",
+    "validator_version": "page-quote-attachment-v2"
+  },
+  "results": [
+    "RED",
+    "GREEN",
+    "YELLOW"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "environment": "Edge / local workerd and D1 / real Workers AI / synthetic PDFs only",
+  "checks": {
+    "realClauseCandidateExtraction": "PASS",
+    "selectedAndImported": "PASS"
+  },
+  "candidates": [
+    {
+      "page_number": 1,
+      "page_end": 2,
+      "content_text": "第一條 照度條件 使用中標誌照度不得低於 60 lux。 但停用標誌免測。"
+    },
+    {
+      "page_number": 2,
+      "page_end": 2,
+      "content_text": "第二條 護欄間距 護欄立柱中心間距不得大於 1.80 公尺。"
+    },
+    {
+      "page_number": 2,
+      "page_end": 2,
+      "content_text": "第三條 震動量測 應記錄機組加速度實測值。"
+    }
+  ],
+  "model": {
+    "model": "@cf/qwen/qwen3.8-27b",
+    "attempts": 1,
+    "latency_ms": 5876,
+    "total_tokens": 704,
+    "document_sha256": "74f12b36ae9e01785c0129da8836eac8d41d447020022a56daa73894e53e2971",
+    "prompt_version": "workers-ai-evidence-v2",
+    "validator_version": "page-quote-attachment-v2"
+  },
+  "results": [
+    "RED",
+    "GREEN",
+    "RED"
+  ],
+  "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'RED',\n    'GREEN',\n+   'RED'\n-   'YELLOW'\n  ]\n"
+}

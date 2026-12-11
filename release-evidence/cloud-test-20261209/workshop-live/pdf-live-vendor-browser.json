@@ -1,0 +1,77 @@
+{
+  "environment": "Cloudflare production test Worker / Edge InPrivate",
+  "case": "公開養路巡查｜線上實測 ceac391b",
+  "checks": {
+    "vendorRoleAndProject": "PASS",
+    "largeContentPdfAndOriginalD1Readback": "PASS",
+    "realAiRiskClauseAndPage": "PASS",
+    "redGateAndLockedV1": "PASS",
+    "engineerTwoDocumentReferences": "PASS",
+    "humanDecisionAndWordExport": "PASS"
+  },
+  "file": {
+    "specimen": "全合成，不含真實案件、人物、地點或照片；光柵資料圖顯示生成的表面觀測值",
+    "pages": 66,
+    "rasterPages": 62,
+    "rasterFormat": "JPEG",
+    "imageQuality": 39,
+    "bytes": 10120785,
+    "sha256": "c43006fcdd14223967e6da90637a98f368a8ed08ea2e613657a5c1a3dad3d919",
+    "assumptions": [
+      {
+        "rule": "R3",
+        "page": 2,
+        "risk": "RED"
+      },
+      {
+        "rule": "R5",
+        "page": 3,
+        "risk": "GREEN"
+      },
+      {
+        "rule": "R6",
+        "page": 4,
+        "risk": "YELLOW"
+      }
+    ]
+  },
+  "browserUploadMs": 38064,
+  "workerStatus": "workers-ai",
+  "model": {
+    "model": "@cf/qwen/qwen3.8-27b",
+    "attempts": 2,
+    "latency_ms": 25406,
+    "total_tokens": 1614,
+    "document_sha256": "c43006fcdd14223967e6da90637a98f368a8ed08ea2e613657a5c1a3dad3d919",
+    "prompt_version": "workers-ai-evidence-v2",
+    "validator_version": "page-quote-attachment-v2"
+  },
+  "submissionId": "SUB-f7999b1a-6b67-47df-ad8d-04822ce83d60",
+  "versionId": "VER-ed180383-b927-4d36-83a2-fff45edcfd2a",
+  "driveFileId": "pdf-1eab1444-7d11-4a09-be80-6f0120d52c50",
+  "findings": [
+    {
+      "rule": "R3",
+      "result": "RED",
+      "page": 2,
+      "kind": "located",
+      "quote": "公開規範驗收用｜全合成工程報告 夜間經常巡查 虛構場址與觀測｜測試資料｜實體頁 2 本月夜間經常巡查共執行 0 次，照明、標誌、標線設施均未安排夜間巡視。",
+      "ref": "CLS-57c4a483-49ca-42d6-a22a-00aff021ad5e"
+    },
+    {
+      "rule": "R5",
+      "result": "GREEN",
+      "page": 3,
+      "kind": "located",
+      "quote": "公開規範驗收用｜全合成工程報告 行車安全通報與處置 虛構場址與觀測｜測試資料｜實體頁 3 現場有影響行車安全之虞，已即時通報及完成適當處置，巡查完畢即填具巡查報告表，經養護單位副主管核定並派員處理，且案件屬一般狀況。",
+      "ref": "CLS-df3faf48-40be-4833-829b-80a27cf3a193"
+    },
+    {
+      "rule": "R6",
+      "result": "YELLOW",
+      "page": 0,
+      "kind": "unresolved",
+      "ref": "CLS-a48c3b1d-3268-46d7-9091-3024576f47bd"
+    }
+  ]
+}

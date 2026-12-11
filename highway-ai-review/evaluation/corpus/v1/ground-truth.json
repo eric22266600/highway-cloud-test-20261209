@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "synthetic-review-v1",
+  "corpusSha256": "37509bbb89b26540bf2ce770dc72fc063b1cf0dbb64c47fd727a144afb76aa18",
+  "review": {
+    "state": "draft"
+  },
+  "cases": [
+    {
+      "caseId": "clean-boundary",
+      "defects": []
+    },
+    {
+      "caseId": "low-strength-frequency",
+      "defects": [
+        {
+          "issueKey": "strength.pier",
+          "clauseIds": [
+            "E-C01"
+          ],
+          "pages": [
+            2
+          ],
+          "evidence": "橋墩柱 245 kgf/cm²",
+          "rationale": "契約最低為 280 kgf/cm²；帽梁 280 合規。"
+        },
+        {
+          "issueKey": "rebar.interval",
+          "clauseIds": [
+            "E-C02"
+          ],
+          "pages": [
+            3
+          ],
+          "evidence": "每 250 公噸才抽驗 1 組",
+          "rationale": "每組的重量間隔超過 200 公噸。"
+        }
+      ]
+    },
+    {
+      "caseId": "missing-calibration",
+      "defects": [
+        {
+          "issueKey": "calibration.certificate",
+          "clauseIds": [
+            "E-C06"
+          ],
+          "pages": [
+            0
+          ],
+          "evidence": "附件目錄僅列附件 Q。逐查實體第 1 至 2 頁無校正證明。",
+          "rationale": "契約要求壓力試驗機校正證明附件。"
+        }
+      ]
+    },
+    {
+      "caseId": "schedule-offset",
+      "defects": [
+        {
+          "issueKey": "schedule.days",
+          "clauseIds": [
+            "E-C04"
+          ],
+          "pages": [
+            2
+          ],
+          "evidence": "預定工期 240 日曆天。",
+          "rationale": "超過契約的 180 日；實體第 2 頁印有第 1 頁。"
+        }
+      ]
+    },
+    {
+      "caseId": "curing-missing-plan",
+      "defects": [
+        {
+          "issueKey": "curing.duration",
+          "clauseIds": [
+            "E-C03"
+          ],
+          "pages": [
+            3
+          ],
+          "evidence": "初凝後連續濕治養護 5 日。",
+          "rationale": "少於契約的 7 日；實體第 3 頁印有附錄 A。"
+        },
+        {
+          "issueKey": "quality.plan",
+          "clauseIds": [
+            "E-C05"
+          ],
+          "pages": [
+            0
+          ],
+          "evidence": "附件目錄僅列附件 C。逐查實體第 1 至 3 頁無品質管理計畫。",
+          "rationale": "契約要求附品質管理計畫。"
+        }
+      ]
+    },
+    {
+      "caseId": "clean-decoy",
+      "defects": []
+    },
+    {
+      "caseId": "two-strength-locations",
+      "defects": [
+        {
+          "issueKey": "strength.pier",
+          "clauseIds": [
+            "E-C01"
+          ],
+          "pages": [
+            2
+          ],
+          "evidence": "橋墩柱設計抗壓強度 245 kgf/cm²。",
+          "rationale": "橋墩柱低於 280 kgf/cm²。"
+        },
+        {
+          "issueKey": "strength.cap",
+          "clauseIds": [
+            "E-C01"
+          ],
+          "pages": [
+            3
+          ],
+          "evidence": "帽梁設計抗壓強度 260 kgf/cm²。",
+          "rationale": "帽梁另有一處低於 280 kgf/cm²。"
+        }
+      ]
+    }
+  ]
+}

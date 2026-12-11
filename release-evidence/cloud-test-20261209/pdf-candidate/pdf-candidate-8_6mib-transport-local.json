@@ -1,0 +1,15 @@
+{
+  "environment": "Windows Edge InPrivate / loopback workerd / local D1",
+  "input": "36 real public PDF pages with non-content padding for transport only",
+  "checks": {
+    "projectAndDuplicate": "PASS",
+    "errorCauseAndStyle": "PASS",
+    "draftRetentionAndPageConfirmation": "PASS",
+    "realChinesePdfBrowserImportAndReadback": "PASS"
+  },
+  "file": {
+    "pages": 36,
+    "bytes": 9017754,
+    "text_pages": 36
+  }
+}

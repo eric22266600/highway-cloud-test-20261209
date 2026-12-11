@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "synthetic-page-index-v1",
+  "corpusSha256": "5999641fd152cc870c78be2cc5bd5e82604636b535cc7a8312b8043839e3246a",
+  "review": {
+    "state": "draft"
+  },
+  "cases": [
+    {
+      "caseId": "unnumbered-cover",
+      "defects": [
+        {
+          "issueKey": "rail.spacing",
+          "clauseIds": [
+            "I-P01"
+          ],
+          "pages": [
+            2
+          ],
+          "evidence": "工作區鋁合金護欄立柱中心間距 2.10 公尺。",
+          "rationale": "立柱間距上限為 1.80 公尺。正文印刷第 1 頁是 PDF 實體第 2 張。"
+        }
+      ]
+    },
+    {
+      "caseId": "roman-front-matter",
+      "defects": [
+        {
+          "issueKey": "sign.illumination",
+          "clauseIds": [
+            "I-P02"
+          ],
+          "pages": [
+            2
+          ],
+          "evidence": "夜間導引標誌照度實測 45 lux。",
+          "rationale": "實測 45 lux 低於 60 lux。證據位於印有 ii 的前置頁。"
+        }
+      ]
+    },
+    {
+      "caseId": "restart-by-section",
+      "defects": [
+        {
+          "issueKey": "drain.sampling",
+          "clauseIds": [
+            "I-P03"
+          ],
+          "pages": [
+            3
+          ],
+          "evidence": "乙區施工批次每 55 件抽驗 1 件。",
+          "rationale": "乙區在每 55 件才抽驗 1 件，間隔超過 40 件。甲區的抽驗頻率符合規範。"
+        }
+      ]
+    },
+    {
+      "caseId": "no-visible-page-numbers",
+      "defects": [
+        {
+          "issueKey": "bumper.torque",
+          "clauseIds": [
+            "I-P04"
+          ],
+          "pages": [
+            3
+          ],
+          "evidence": "本批防撞墊固定螺栓鎖固扭矩 88 N·m。",
+          "rationale": "88 N·m 低於規範的 95 N·m。實體第 3 張沒有印刷頁標。"
+        },
+        {
+          "issueKey": "level.certificate",
+          "clauseIds": [
+            "I-P05"
+          ],
+          "pages": [
+            0
+          ],
+          "evidence": "附件索引只列附件 M。PDF 實體第 1 至 3 張均無電子水平儀校正紀錄。",
+          "rationale": "合成契約明定須檢附電子水平儀校正紀錄。"
+        }
+      ]
+    },
+    {
+      "caseId": "nonstandard-start-clean",
+      "defects": []
+    }
+  ]
+}

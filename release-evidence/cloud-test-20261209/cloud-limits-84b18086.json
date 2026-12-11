@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-09T03:42:44.740Z",
+  "checks": {
+    "assetGate": "PASS",
+    "uploadConsent": "PASS",
+    "byteCap": "PASS",
+    "noText": "PASS",
+    "pageCap": "PASS",
+    "twelvePagesReadback": "PASS",
+    "twoChunkReadback": "PASS",
+    "aiConsentAndPendingGuard": "PASS"
+  },
+  "bytes": 524288,
+  "uploadMs": 889
+}

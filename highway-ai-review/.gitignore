@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+.test-runs/
+coverage/
+*.tsbuildinfo
+.env*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+*.pem
+*.p12
+*.key
+.data/
+.legacy-local/
+/public/workshop-demo-files.zip

@@ -1,0 +1,27 @@
+{
+  "origin": "https://highway-ai-review-workshop.eric22660.workers.dev",
+  "checks": [
+    {
+      "name": "全新Edge直接進首頁",
+      "details": "PASS"
+    },
+    {
+      "name": "公開展示包下載",
+      "details": "PASS"
+    },
+    {
+      "name": "匿名工作區建立及兩訪客讀寫隔離",
+      "details": "PASS"
+    },
+    {
+      "name": "公開站角色切換",
+      "details": "PASS"
+    }
+  ],
+  "tag": "d23ae6a1",
+  "smoke": true,
+  "project": {
+    "projectId": "LOCAL-52d4e8d2-7fb5-43c7-a366-bf9f4a43015a",
+    "workspaceId": "WS-944ceef4-73e1-4b23-8af7-cbe6381d4b95"
+  }
+}

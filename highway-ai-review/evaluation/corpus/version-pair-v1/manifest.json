@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "synthetic-version-pair-v1",
+  "contract": {
+    "file": "synthetic-contract.pdf",
+    "pages": 1,
+    "sha256": "3d914ca88bf8d5bd349693bca0a6e1c49fabb8c34313e2f3b323c262879e868c"
+  },
+  "clauses": [
+    {
+      "clauseId": "V-P01",
+      "physicalPage": 1,
+      "text": "護欄立柱中心間距不得大於 1.80 公尺。"
+    },
+    {
+      "clauseId": "V-P02",
+      "physicalPage": 1,
+      "text": "夜間導引標誌照度不得低於 60 lux。"
+    },
+    {
+      "clauseId": "V-P03",
+      "physicalPage": 1,
+      "text": "本合成計畫的約定工期為 120 日曆天。"
+    }
+  ],
+  "documents": [
+    {
+      "caseId": "ordinary-v1",
+      "file": "review-01.pdf",
+      "pages": 2,
+      "sha256": "eeb0092174a9e330b5da906e706bb5a20d94c764c20733401a7f52e88e40ca4c"
+    },
+    {
+      "caseId": "ordinary-v2",
+      "file": "review-02.pdf",
+      "pages": 3,
+      "sha256": "2e95b0dd561a423f873c4d733059bed599d5e7fa4c92ce5386d4db80758d07e9"
+    }
+  ]
+}

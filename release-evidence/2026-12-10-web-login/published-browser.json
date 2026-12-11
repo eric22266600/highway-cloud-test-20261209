@@ -1,0 +1,12 @@
+{
+  "origin": "https://highway-ai-review-test.eric22660.workers.dev",
+  "candidate": null,
+  "browser": "Microsoft Edge / 新瀏覽器工作階段",
+  "checks": [
+    "匿名首頁進入網頁表單",
+    "匿名API、原文、匯出及ZIP維持拒絕",
+    "既有帳密與角色驗證成功",
+    "原案件V1／V2、PDF原檔、Word及ZIP回歸",
+    "登出後原工作階段即失效"
+  ]
+}

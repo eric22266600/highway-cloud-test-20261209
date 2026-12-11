@@ -1,0 +1,80 @@
+{
+  "origin": "https://highway-ai-review-workshop.eric22660.workers.dev",
+  "checks": [
+    {
+      "name": "全新Edge直接進首頁",
+      "details": "PASS"
+    },
+    {
+      "name": "公開展示包下載",
+      "details": "PASS"
+    },
+    {
+      "name": "匿名工作區建立及兩訪客讀寫隔離",
+      "details": "PASS"
+    },
+    {
+      "name": "兩份PDF實際AI擷取及人工確認",
+      "details": "PASS"
+    },
+    {
+      "name": "實際Workers AI廠商預審",
+      "details": {
+        "status": "workers-ai",
+        "findings": [
+          {
+            "risk": "RED",
+            "page": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "PDF雙視窗及全螢幕",
+      "details": "PASS"
+    },
+    {
+      "name": "PDF雙視窗及全螢幕",
+      "details": "PASS"
+    },
+    {
+      "name": "V1原檔雜湊",
+      "details": "PASS"
+    },
+    {
+      "name": "V1正式提送、原檔、人工審查及Word",
+      "details": "V1 PDF SHA-256 相符。從 Edge 的匯出連結取得真實 DOCX，核對人工意見。"
+    },
+    {
+      "name": "V1正式提送、原檔、人工審查及Word",
+      "details": "V1 PDF SHA-256 相符。從 Edge 的匯出連結取得真實 DOCX，核對人工意見。"
+    },
+    {
+      "name": "V1退回修正",
+      "details": "PASS"
+    },
+    {
+      "name": "D2修正版Workers AI",
+      "details": {
+        "status": "pending",
+        "model": "@cf/qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "name": "退回、修正後AI重審及V2重送",
+      "details": "PASS"
+    }
+  ],
+  "tag": "44bbd0c7",
+  "smoke": false,
+  "project": {
+    "projectId": "LOCAL-5ba72301-e43a-4afe-aa48-7764cb4d47ee",
+    "workspaceId": "WS-3cd7c405-008b-4753-923e-30c63a78e9b7"
+  },
+  "previousFailures": [
+    {
+      "step": "廠商草稿及正式送審",
+      "message": "locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'PDF 閱讀區' }).getByRole('button', { name: '結束全螢幕', exact: true }) to be visible\u001b[22m\n"
+    }
+  ]
+}

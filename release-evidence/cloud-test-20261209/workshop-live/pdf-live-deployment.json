@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-09T08:20:21.3401447Z",
+  "test": "highway-ai-review-test",
+  "active": "a4ae4fe9-c594-4e49-81fe-942fd010a0ff",
+  "previous": "897c6939-42cf-4b23-a511-47a69469c408",
+  "percent": 100,
+  "demoBefore": "f8928b43-8478-4976-a72a-11512dbf73f6",
+  "demoAfter": "f8928b43-8478-4976-a72a-11512dbf73f6",
+  "d1": "e0c45563-1095-481d-a296-466b02f3a4e7",
+  "previewEnabled": false
+}

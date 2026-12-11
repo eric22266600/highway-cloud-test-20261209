@@ -1,0 +1,98 @@
+{
+  "base": "https://highway-ai-review-test.eric22660.workers.dev",
+  "test": "Cloudflare live / Edge InPrivate / complete official published chapter",
+  "checks": {
+    "existingCredentialsAndProject": "PASS",
+    "fullPublicStandardUpload": "PASS",
+    "realAiExtractionAndExactReferences": "PASS",
+    "humanSelectionImportAndOriginalReadback": "PASS"
+  },
+  "source": {
+    "url": "https://www.freeway.gov.tw/Upload/DownloadFiles/CH2_%E9%A4%8A%E8%B7%AF%E5%B7%A1%E6%9F%A5%28112.9%29.pdf",
+    "sha256": "6d28d6bb263896648a9987076c279d6ba06f488aaca92ee62abce95e57b3a2ea"
+  },
+  "tag": "ceac391b",
+  "projectName": "公開養路巡查｜線上實測 ceac391b",
+  "vendorEmail": "inspection-ceac391b@example.test",
+  "projectId": "LOCAL-7b89e3bf-619a-4cfc-9e2d-693474ac41f2",
+  "inspected": {
+    "pages": 5,
+    "bytes": 223770,
+    "text_pages": 5
+  },
+  "modelProgress": {
+    "scanned": 8,
+    "total": 8,
+    "omitted": 0
+  },
+  "verified": [
+    {
+      "id": "R1",
+      "name": "巡查制度執行與重大情況處理",
+      "page": 1,
+      "end": 1
+    },
+    {
+      "id": "R2",
+      "name": "日間經常巡查頻率與報告要求",
+      "page": 1,
+      "end": 1
+    },
+    {
+      "id": "R3",
+      "name": "夜間經常巡查頻率與報告要求",
+      "page": 1,
+      "end": 1
+    },
+    {
+      "id": "R4",
+      "name": "定期及特別巡查人員指派與委外規定",
+      "page": 1,
+      "end": 1
+    },
+    {
+      "id": "R5",
+      "name": "巡查異常通報、處置與存證要求",
+      "page": 1,
+      "end": 2
+    },
+    {
+      "id": "R6",
+      "name": "巡查缺失記錄要求",
+      "page": 2,
+      "end": 2
+    },
+    {
+      "id": "R7",
+      "name": "路權外危害處理與緊急應變權限",
+      "page": 2,
+      "end": 2
+    },
+    {
+      "id": "R8",
+      "name": "人員教育訓練與巡查頻率標準",
+      "page": 2,
+      "end": 4
+    }
+  ],
+  "kept": [
+    {
+      "id": "R3",
+      "contractId": "CLS-57c4a483-49ca-42d6-a22a-00aff021ad5e",
+      "page": 1,
+      "end": 1
+    },
+    {
+      "id": "R5",
+      "contractId": "CLS-df3faf48-40be-4833-829b-80a27cf3a193",
+      "page": 1,
+      "end": 2
+    },
+    {
+      "id": "R6",
+      "contractId": "CLS-a48c3b1d-3268-46d7-9091-3024576f47bd",
+      "page": 2,
+      "end": 2
+    }
+  ]
+}

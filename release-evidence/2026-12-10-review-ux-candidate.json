@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-09T16:26:42.0610656Z",
+  "status": "candidate_uploaded",
+  "worker": "highway-ai-review-test",
+  "sourceCommit": "7a43719",
+  "candidate": "7c1ed563-4501-4047-bc7d-09f1a0983f95",
+  "candidateTraffic": 0,
+  "active": "a4ae4fe9-c594-4e49-81fe-942fd010a0ff",
+  "activeTraffic": 100,
+  "publicDemoActive": "f8928b43-8478-4976-a72a-11512dbf73f6",
+  "previewUrlsEnabled": false,
+  "testDatabase": "e0c45563-1095-481d-a296-466b02f3a4e7",
+  "originalSecretNamesPreserved": true,
+  "accountPlan": "teams_free",
+  "subscriptionUsd": 0,
+  "archivedBundleSha256": "3b35c42d19c15223ed8c025c9c4e5b1bbcf4020b80f7544c39729e8599a46e7a",
+  "wranglerExit": -1073740791
+}

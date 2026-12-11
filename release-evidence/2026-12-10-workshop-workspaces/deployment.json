@@ -1,0 +1,18 @@
+{
+  "worker": "highway-ai-review-test",
+  "site": "https://highway-ai-review-test.eric22660.workers.dev",
+  "sourceCommit": "573b6b1",
+  "activeVersion": "f130cfdf-62e6-4bbf-9fa5-e1a66467d7f8",
+  "traffic": 100,
+  "rollbackVersion": "8dfe0dcd-de1c-4de2-92f5-be5efb459045",
+  "publicDemoVersion": "f8928b43-8478-4976-a72a-11512dbf73f6",
+  "database": "e0c45563-1095-481d-a296-466b02f3a4e7",
+  "previewUrlsEnabled": false,
+  "accountPlan": "teams_free",
+  "subscriptionUsd": 0,
+  "existingSecretsPreserved": true,
+  "packageSha256": "2997dff81e2d28860b4bb9de47df2f9aee085e8b0483124bd4a5885954ad896b",
+  "timestamp": "2026-12-10T06:29:59.5252811Z",
+  "uploadCliExit": 0,
+  "deployCliExit": 0
+}

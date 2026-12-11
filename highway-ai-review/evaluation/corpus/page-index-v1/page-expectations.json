@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "synthetic-page-index-v1",
+  "documents": [
+    {
+      "caseId": "unnumbered-cover",
+      "printedLabels": [
+        null,
+        "1",
+        "2"
+      ],
+      "pdfMetadataLabels": null
+    },
+    {
+      "caseId": "roman-front-matter",
+      "printedLabels": [
+        "i",
+        "ii",
+        "1",
+        "2"
+      ],
+      "pdfMetadataLabels": [
+        "i",
+        "ii",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "caseId": "restart-by-section",
+      "printedLabels": [
+        "1",
+        "2",
+        "1",
+        "2"
+      ],
+      "pdfMetadataLabels": [
+        "A-1",
+        "A-2",
+        "B-1",
+        "B-2"
+      ]
+    },
+    {
+      "caseId": "no-visible-page-numbers",
+      "printedLabels": [
+        null,
+        null,
+        null
+      ],
+      "pdfMetadataLabels": null
+    },
+    {
+      "caseId": "nonstandard-start-clean",
+      "printedLabels": [
+        "10",
+        "11"
+      ],
+      "pdfMetadataLabels": [
+        "10",
+        "11"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "caseId": "unnumbered-cover",
+      "query": "工作區鋁合金護欄立柱中心間距 2.10 公尺。",
+      "expectedPhysicalPages": [
+        2
+      ],
+      "decision": "located"
+    },
+    {
+      "caseId": "roman-front-matter",
+      "query": "夜間導引標誌照度實測 45 lux。",
+      "expectedPhysicalPages": [
+        2
+      ],
+      "decision": "located"
+    },
+    {
+      "caseId": "restart-by-section",
+      "query": "乙區施工批次每 55 件抽驗 1 件。",
+      "expectedPhysicalPages": [
+        3
+      ],
+      "decision": "located"
+    },
+    {
+      "caseId": "restart-by-section",
+      "query": "紀錄經第二人覆核。",
+      "expectedPhysicalPages": [
+        2,
+        4
+      ],
+      "decision": "unresolved"
+    },
+    {
+      "caseId": "no-visible-page-numbers",
+      "query": "本批防撞墊固定螺栓鎖固扭矩 88 N·m。",
+      "expectedPhysicalPages": [
+        3
+      ],
+      "decision": "located"
+    },
+    {
+      "caseId": "no-visible-page-numbers",
+      "query": "請以原廠紀錄 F-12 核對傾度偏差。",
+      "expectedPhysicalPages": [],
+      "decision": "unresolved"
+    },
+    {
+      "caseId": "nonstandard-start-clean",
+      "query": "附件 L 電子水平儀校正紀錄。查驗結果及儀器編號已列明。",
+      "expectedPhysicalPages": [
+        2
+      ],
+      "decision": "located"
+    }
+  ]
+}

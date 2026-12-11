@@ -1,0 +1,15 @@
+
+ ⛅️ wrangler 4.168.0
+────────────────────
+✨ Read 47 files from the assets directory /home/eric2/highway-worker.ynufE1eK/.open-next/assets
+Total Upload: 5923.03 KiB / gzip: 1464.52 KiB
+Your Worker has access to the following bindings:
+Binding                                             Resource                  
+env.DEMO_DB (highway-ai-review-demo)                D1 Database               
+env.ASSETS                                          Assets                    
+env.HIGHWAY_MODE ("demo")                           Environment Variable      
+env.DEMO_STORAGE ("d1")                             Environment Variable      
+env.DEMO_ALLOW_RESET ("false")                      Environment Variable      
+env.DEMO_ALLOW_GEMINI ("false")                     Environment Variable      
+
+--dry-run: exiting now.

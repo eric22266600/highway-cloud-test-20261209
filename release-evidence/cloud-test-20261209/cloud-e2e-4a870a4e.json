@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-09T03:47:01.850Z",
+  "browser": "Edge / isolated browser contexts",
+  "base": "https://highway-ai-review-test.eric22660.workers.dev",
+  "checks": {
+    "anonymousAndWrongPassword": "PASS",
+    "edgeLoginAndProject": "PASS",
+    "invalidContractQuote": "PASS",
+    "edgeContract": "PASS"
+  },
+  "projectId": "LOCAL-c75d3843-5e11-4b6b-bf80-798532e3f420",
+  "v1Observed": {
+    "rows": [],
+    "notice": "原檔已保存。Workers AI 無法完成預審，請確認文件與上限後重試。",
+    "failure": "transport"
+  },
+  "error": "原檔已保存。Workers AI 無法完成預審，請確認文件與上限後重試。\n+ actual - expected\n\n+ 'pending'\n- 'workers-ai'\n"
+}

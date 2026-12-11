@@ -1,0 +1,18 @@
+[
+  {
+    "file": "第六章_隧道(修正2版)_20261002 (2).pdf",
+    "legacy": "REJECTED",
+    "status": 413,
+    "message": "PDF 上限為 512 KiB"
+  },
+  {
+    "file": "隧道養護手冊11510_定期檢查原文摘頁.pdf",
+    "legacy": "REJECTED",
+    "status": 400,
+    "message": "PDF 已損毀、加密、含主動內容，或超過 12 頁"
+  },
+  {
+    "file": "tunnel_rules_pages.pdf",
+    "legacy": "PASS"
+  }
+]

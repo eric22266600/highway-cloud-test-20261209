@@ -1,0 +1,4 @@
+# Wrangler 本機預覽使用 .dev.vars，不可提交。
+DEMO_ACCESS_USER=
+DEMO_ACCESS_PASSWORD=
+DEMO_SESSION_SECRET=

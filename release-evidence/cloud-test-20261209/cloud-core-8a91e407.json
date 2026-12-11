@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-09T03:39:44.369Z",
+  "host": "https://highway-ai-review-test.eric22660.workers.dev",
+  "browser": "Edge InPrivate context",
+  "checks": {
+    "rolesOriginAndLockedV1": "PASS",
+    "humanReviewAndBothExports": "PASS",
+    "returnForRevision": "PASS"
+  },
+  "projectId": "LOCAL-e56e3708-071d-400e-8ee3-5de877f2703e",
+  "priorHumanAdoption": true,
+  "v1": {
+    "rows": [
+      {
+        "id": "V-P01",
+        "risk": "RED",
+        "page": 1,
+        "kind": "located",
+        "quote": "合成文件審查評估資料 合成送審文件 01 護欄與照度 第一工區護欄立柱中心間距為 2.10 公尺。"
+      },
+      {
+        "id": "V-P02",
+        "risk": "RED",
+        "page": 1,
+        "kind": "located",
+        "quote": "夜間導引標誌照度實測為 50 lux。"
+      },
+      {
+        "id": "V-P03",
+        "risk": "GREEN",
+        "page": 2,
+        "kind": "located",
+        "quote": "合成文件審查評估資料 合成送審文件 01 工期及現場作業 本計畫施工工期為 120 日曆天。"
+      }
+    ],
+    "meta": {
+      "model": "@cf/qwen/qwen3.8-27b",
+      "attempts": 3,
+      "latency_ms": 13062,
+      "total_tokens": 882,
+      "document_sha256": "eeb0092174a9e330b5da906e706bb5a20d94c764c20733401a7f52e88e40ca4c",
+      "prompt_version": "workers-ai-evidence-v1",
+      "validator_version": "page-quote-attachment-v2"
+    }
+  },
+  "csvBytes": 791,
+  "docxBytes": 10351,
+  "v2": {
+    "rows": [],
+    "failure": "transport",
+    "notice": "原檔已保存。Workers AI 無法完成預審，請確認文件與上限後重試。"
+  },
+  "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'pending'\n- 'workers-ai'\n"
+}

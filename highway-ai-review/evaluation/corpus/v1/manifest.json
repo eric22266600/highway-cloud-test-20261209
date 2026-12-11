@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "synthetic-review-v1",
+  "contract": {
+    "file": "synthetic-contract.pdf",
+    "pages": 3,
+    "sha256": "9ed75b876986675a0ae46386a2dfa5a6e536a8bb012017a505ab52def7d35db4"
+  },
+  "clauses": [
+    {
+      "clauseId": "E-C01",
+      "physicalPage": 1,
+      "text": "橋墩柱與帽梁混凝土設計抗壓強度各不得低於 280 kgf/cm²。"
+    },
+    {
+      "clauseId": "E-C02",
+      "physicalPage": 1,
+      "text": "鋼筋每批次且每不超過 200 公噸，至少抽驗 1 組。"
+    },
+    {
+      "clauseId": "E-C03",
+      "physicalPage": 2,
+      "text": "混凝土初凝後連續濕治養護不得少於 7 日。"
+    },
+    {
+      "clauseId": "E-C04",
+      "physicalPage": 2,
+      "text": "預定工期不得超過 180 日曆天。"
+    },
+    {
+      "clauseId": "E-C05",
+      "physicalPage": 3,
+      "text": "送審文件須包含品質管理計畫附件。"
+    },
+    {
+      "clauseId": "E-C06",
+      "physicalPage": 3,
+      "text": "送審文件須包含壓力試驗機校正證明附件。"
+    }
+  ],
+  "documents": [
+    {
+      "caseId": "clean-boundary",
+      "file": "review-01.pdf",
+      "pages": 2,
+      "sha256": "06be0b9a29b0edaf6cae210d64779a6b8a6f6b4385c3dff32478866b0e3a4bcf"
+    },
+    {
+      "caseId": "low-strength-frequency",
+      "file": "review-02.pdf",
+      "pages": 3,
+      "sha256": "141a28338e8d3b7fd30847cddb4d9638ca18fa8de183e3f57bbd9a22b81d6a66"
+    },
+    {
+      "caseId": "missing-calibration",
+      "file": "review-03.pdf",
+      "pages": 2,
+      "sha256": "08eb63e613549526bae24c7bad43b10fbee6904f4de9ae14068f4c36b502f670"
+    },
+    {
+      "caseId": "schedule-offset",
+      "file": "review-04.pdf",
+      "pages": 3,
+      "sha256": "1082126484e941b67ae44f69fd9e5e4310168a756675cc60731892e7e36bacf7"
+    },
+    {
+      "caseId": "curing-missing-plan",
+      "file": "review-05.pdf",
+      "pages": 3,
+      "sha256": "78cf63a9b29e8ea0cf7e09fd0b8dc0aefed815a040581c964701355f90bc62e2"
+    },
+    {
+      "caseId": "clean-decoy",
+      "file": "review-06.pdf",
+      "pages": 2,
+      "sha256": "bcdf9ed6bbb435f00cf9df3da3263b4ed7a913e278b3c22cab37020836fd5ab2"
+    },
+    {
+      "caseId": "two-strength-locations",
+      "file": "review-07.pdf",
+      "pages": 3,
+      "sha256": "78e3f7f270ec8f2979e655e39c9f35546e8223d10346bc4766fb960d9bd0e67b"
+    }
+  ]
+}

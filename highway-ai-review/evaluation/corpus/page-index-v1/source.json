@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "synthetic-page-index-v1",
+  "contract": {
+    "title": "合成設施與附件查驗條款",
+    "pageTitles": [
+      "設施與抽驗",
+      "鎖固及書面附件"
+    ]
+  },
+  "clauses": [
+    {
+      "clauseId": "I-P01",
+      "physicalPage": 1,
+      "text": "鋁合金護欄立柱中心間距不得大於 1.80 公尺。"
+    },
+    {
+      "clauseId": "I-P02",
+      "physicalPage": 1,
+      "text": "夜間導引標誌照度不得低於 60 lux。"
+    },
+    {
+      "clauseId": "I-P03",
+      "physicalPage": 1,
+      "text": "排水構件每 40 件至少抽驗 1 件。"
+    },
+    {
+      "clauseId": "I-P04",
+      "physicalPage": 2,
+      "text": "防撞墊固定螺栓鎖固扭矩不得低於 95 N·m。"
+    },
+    {
+      "clauseId": "I-P05",
+      "physicalPage": 2,
+      "text": "送審文件須包含電子水平儀校正紀錄附件。"
+    }
+  ],
+  "documents": [
+    {
+      "caseId": "unnumbered-cover",
+      "title": "無頁碼封面及正文第 1 頁",
+      "pages": [
+        {
+          "label": null,
+          "title": "文件封面",
+          "lines": [
+            "文件內容自下一張開始。"
+          ]
+        },
+        {
+          "label": "1",
+          "title": "護欄與照明",
+          "lines": [
+            "工作區鋁合金護欄立柱中心間距 2.10 公尺。",
+            "夜間導引標誌照度 65 lux。",
+            "排水構件每 40 件抽驗 1 件。"
+          ]
+        },
+        {
+          "label": "2",
+          "title": "鎖固及附件",
+          "lines": [
+            "防撞墊固定螺栓鎖固扭矩 96 N·m。",
+            "附件 L 電子水平儀校正紀錄。查驗結果及儀器編號已列明。"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "roman-front-matter",
+      "title": "羅馬數字前置頁轉阿拉伯數字",
+      "pageLabelRanges": [
+        {
+          "index": 0,
+          "style": "r"
+        },
+        {
+          "index": 2,
+          "style": "D"
+        }
+      ],
+      "pages": [
+        {
+          "label": "i",
+          "title": "摘要與章節索引",
+          "lines": [
+            "前置頁含摘要及夜間設備查驗結果。"
+          ]
+        },
+        {
+          "label": "ii",
+          "title": "夜間設備查驗",
+          "lines": [
+            "夜間導引標誌照度實測 45 lux。"
+          ]
+        },
+        {
+          "label": "1",
+          "title": "設施與抽驗",
+          "lines": [
+            "鋁合金護欄立柱中心間距 1.80 公尺。",
+            "排水構件每 40 件抽驗 1 件。",
+            "防撞墊固定螺栓鎖固扭矩 96 N·m。"
+          ]
+        },
+        {
+          "label": "2",
+          "title": "附件",
+          "lines": [
+            "附件 L 電子水平儀校正紀錄。查驗結果及儀器編號已列明。"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "restart-by-section",
+      "title": "分區重複印刷頁標",
+      "pageLabelRanges": [
+        {
+          "index": 0,
+          "style": "D",
+          "prefix": "A-"
+        },
+        {
+          "index": 2,
+          "style": "D",
+          "prefix": "B-"
+        }
+      ],
+      "pages": [
+        {
+          "label": "1",
+          "title": "甲區設施",
+          "lines": [
+            "鋁合金護欄立柱中心間距 1.80 公尺。",
+            "夜間導引標誌照度 65 lux。"
+          ]
+        },
+        {
+          "label": "2",
+          "title": "甲區抽驗",
+          "lines": [
+            "甲區施工批次每 40 件抽驗 1 件。",
+            "紀錄經第二人覆核。"
+          ]
+        },
+        {
+          "label": "1",
+          "title": "乙區抽驗",
+          "lines": [
+            "乙區施工批次每 55 件抽驗 1 件。",
+            "防撞墊固定螺栓鎖固扭矩 96 N·m。"
+          ]
+        },
+        {
+          "label": "2",
+          "title": "乙區附件",
+          "lines": [
+            "附件 L 電子水平儀校正紀錄。查驗結果及儀器編號已列明。",
+            "紀錄經第二人覆核。"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "no-visible-page-numbers",
+      "title": "全件無頁標",
+      "pages": [
+        {
+          "label": null,
+          "title": "設施",
+          "lines": [
+            "鋁合金護欄立柱中心間距 1.80 公尺。",
+            "夜間導引標誌照度 65 lux。",
+            "排水構件每 40 件抽驗 1 件。"
+          ]
+        },
+        {
+          "label": null,
+          "title": "附件索引",
+          "lines": [
+            "附件 M 材料出廠證明。僅列材料規格及批次。"
+          ]
+        },
+        {
+          "label": null,
+          "title": "鎖固紀錄",
+          "lines": [
+            "本批防撞墊固定螺栓鎖固扭矩 88 N·m。"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "nonstandard-start-clean",
+      "title": "頁碼從 10 起算的無缺失對照",
+      "pageLabelRanges": [
+        {
+          "index": 0,
+          "style": "D",
+          "start": 10
+        }
+      ],
+      "pages": [
+        {
+          "label": "10",
+          "title": "設施與照明",
+          "lines": [
+            "鋁合金護欄立柱中心間距 1.80 公尺。",
+            "夜間導引標誌照度 65 lux。",
+            "教育訓練示意照度 42 lux，該數值供教材使用。",
+            "排水構件每 40 件抽驗 1 件。"
+          ]
+        },
+        {
+          "label": "11",
+          "title": "鎖固及附件",
+          "lines": [
+            "防撞墊固定螺栓鎖固扭矩 96 N·m。",
+            "附件 L 電子水平儀校正紀錄。查驗結果及儀器編號已列明。"
+          ]
+        }
+      ]
+    }
+  ]
+}

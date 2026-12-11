@@ -1,0 +1,100 @@
+
+ ⛅️ wrangler 4.168.0
+────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌───────────────────────┐
+│ name                  │
+├───────────────────────┤
+│ 0001_demo_storage.sql │
+└───────────────────────┘
+? About to apply 1 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database DEMO_DB (00000000-0000-0000-0000-000000000000) from .test-runs/worker-ZPZfFh/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 4 commands executed successfully.
+┌───────────────────────┬────────┐
+│ name                  │ status │
+├───────────────────────┼────────┤
+│ 0001_demo_storage.sql │ ✅     │
+└───────────────────────┴────────┘
+
+ ⛅️ wrangler 4.168.0
+────────────────────
+Using secrets defined in .test-runs/worker-ZPZfFh/test.vars
+Your Worker has access to the following bindings:
+Binding                                                Resource                  Mode
+env.DEMO_DB (highway-ai-review-demo)                   D1 Database               local
+env.ASSETS                                             Assets                    local
+env.HIGHWAY_MODE ("demo")                              Environment Variable      local
+env.DEMO_STORAGE ("d1")                                Environment Variable      local
+env.DEMO_ALLOW_RESET ("false")                         Environment Variable      local
+env.DEMO_ALLOW_GEMINI ("false")                        Environment Variable      local
+env.DEMO_ACCESS_USER ("(hidden)")                      Environment Variable      local
+env.DEMO_ACCESS_PASSWORD ("(hidden)")                  Environment Variable      local
+env.DEMO_SESSION_SECRET ("(hidden)")                   Environment Variable      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:38263
+[wrangler:info] GET / 401 Unauthorized (939ms)
+[wrangler:info] GET / 401 Unauthorized (7ms)
+[wrangler:info] GET /_next/static/test.js 401 Unauthorized (6ms)
+[wrangler:info] GET / 200 OK (227ms)
+[wrangler:info] GET /_next/static/chunks/4bd1b696-c023c6e3521b1417.js 401 Unauthorized (6ms)
+[wrangler:info] GET /_next/static/chunks/4bd1b696-c023c6e3521b1417.js 200 OK (8ms)
+[wrangler:info] POST /api/session 200 OK (42ms)
+[wrangler:info] POST /api/session 200 OK (21ms)
+[wrangler:info] POST /api/session 200 OK (11ms)
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mdemo-access-denied 2026-11-25T12:34:34.815Z GET /api/files[0m
+
+
+[wrangler:info] GET /api/files/demo-vendor-v1 404 Not Found (30ms)
+[wrangler:info] GET /api/files/demo-contract-03310 200 OK (7ms)
+[wrangler:info] GET /api/files/demo-vendor-v1 200 OK (15ms)
+[wrangler:info] POST /api/submissions/submit 422 Unprocessable Entity (24ms)
+[wrangler:info] POST /api/submissions/submit 200 OK (31ms)
+[wrangler:info] POST /api/submissions/submit 409 Conflict (48ms)
+[wrangler:info] PATCH /api/findings 200 OK (17ms)
+[wrangler:info] PATCH /api/findings 200 OK (17ms)
+[wrangler:info] PATCH /api/findings 200 OK (19ms)
+[wrangler:info] PATCH /api/findings 200 OK (18ms)
+[wrangler:info] PATCH /api/findings 200 OK (15ms)
+[wrangler:info] PATCH /api/findings 200 OK (16ms)
+[wrangler:info] PATCH /api/findings 200 OK (17ms)
+[wrangler:info] GET /api/export 200 OK (71ms)
+[wrangler:info] GET /api/export 200 OK (11ms)
+[wrangler:info] POST /api/submissions/decision 200 OK (29ms)
+[wrangler:info] POST /api/submissions/precheck 201 Created (37ms)
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mdemo-access-denied 2026-11-25T12:34:35.257Z GET /api/files[0m
+
+
+[wrangler:info] GET /api/files/pdf-f025dcae-f794-4fff-8015-def8e0ca299e 404 Not Found (15ms)
+[wrangler:info] POST /api/submissions/submit 200 OK (14ms)
+PASS DEP-01 | workerd 運行正式 API、標案隔離、D1 並行寫入、PDF、Word、CSV、V1/V2
+
+ ⛅️ wrangler 4.168.0
+────────────────────
+Using secrets defined in .test-runs/worker-ZPZfFh/test.vars
+Your Worker has access to the following bindings:
+Binding                                                Resource                  Mode
+env.DEMO_DB (highway-ai-review-demo)                   D1 Database               local
+env.ASSETS                                             Assets                    local
+env.HIGHWAY_MODE ("demo")                              Environment Variable      local
+env.DEMO_STORAGE ("d1")                                Environment Variable      local
+env.DEMO_ALLOW_RESET ("false")                         Environment Variable      local
+env.DEMO_ALLOW_GEMINI ("false")                        Environment Variable      local
+env.DEMO_ACCESS_USER ("(hidden)")                      Environment Variable      local
+env.DEMO_ACCESS_PASSWORD ("(hidden)")                  Environment Variable      local
+env.DEMO_SESSION_SECRET ("(hidden)")                   Environment Variable      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:38263
+[wrangler:info] GET / 401 Unauthorized (702ms)
+[wrangler:info] GET /api/state 200 OK (156ms)
+[wrangler:info] GET /api/files/demo-vendor-v1 200 OK (10ms)
+[wrangler:info] GET /api/files/pdf-f025dcae-f794-4fff-8015-def8e0ca299e 200 OK (8ms)
+PASS DEP-01、PDF-01 | 重啟後 D1 案件、差異紀錄及兩版 PDF 位元組一致

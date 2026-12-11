@@ -1,0 +1,14 @@
+{
+  "environment": "Windows Edge InPrivate / loopback workerd / local D1",
+  "checks": {
+    "projectAndDuplicate": "PASS",
+    "errorCauseAndStyle": "PASS",
+    "draftRetentionAndPageConfirmation": "PASS",
+    "realChinesePdfBrowserImportAndReadback": "PASS"
+  },
+  "file": {
+    "pages": 36,
+    "bytes": 1565157,
+    "text_pages": 36
+  }
+}

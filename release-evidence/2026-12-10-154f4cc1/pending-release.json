@@ -1,0 +1,18 @@
+{
+  "worker": "highway-ai-review-test",
+  "activeVersion": "4d204269-ecb1-423f-88d1-51acd8df9332",
+  "sourceCommit": "1abe645",
+  "traffic": 100,
+  "rollbackVersion": "f130cfdf-62e6-4bbf-9fa5-e1a66467d7f8",
+  "publicDemoVersion": "f8928b43-8478-4976-a72a-11512dbf73f6",
+  "database": "e0c45563-1095-481d-a296-466b02f3a4e7",
+  "previewUrlsEnabled": false,
+  "secretNames": [
+    "DEMO_ACCESS_PASSWORD",
+    "DEMO_ACCESS_USER",
+    "DEMO_SESSION_SECRET"
+  ],
+  "accountPlan": "teams_free",
+  "subscriptionUsd": 0,
+  "timestamp": "2026-12-10T08:23:11.6476551Z"
+}

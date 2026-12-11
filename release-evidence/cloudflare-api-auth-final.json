@@ -1,0 +1,10 @@
+{
+  "engineer_login": 200,
+  "vendor_login": 200,
+  "reset_disabled": 403,
+  "vendor_review_denied": 403,
+  "effective_role": "vendor",
+  "vendor_project_count": 1,
+  "cross_project_pdf": 404,
+  "gemini_enabled": false
+}

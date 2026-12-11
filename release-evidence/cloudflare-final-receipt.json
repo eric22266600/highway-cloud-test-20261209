@@ -1,0 +1,32 @@
+{
+  "url": "https://highway-ai-review-demo.eric22660.workers.dev",
+  "worker_id": "39aa8c44880c4eaeb7569f03a35646fe",
+  "deployment_id": "92d7a13f-9aaf-4c08-a4e0-53241494c9e3",
+  "version_id": "2cd56c8b-75d8-4f4d-9f9b-1ed9847ebd45",
+  "deployment_percentage": 100,
+  "d1_id": "b3c79072-e504-4288-983d-0e9661f267b1",
+  "seed": {
+    "revision": 26,
+    "seed_intact": 1,
+    "files": 0
+  },
+  "paid_subscriptions": 0,
+  "existing_worker_modified_on": "2026-04-14T07:44:03.419888Z",
+  "previews_enabled": false,
+  "preview_status": 404,
+  "preview_status_authenticated": 404,
+  "secrets": [
+    {
+      "name": "DEMO_ACCESS_PASSWORD",
+      "type": "secret_text"
+    },
+    {
+      "name": "DEMO_ACCESS_USER",
+      "type": "secret_text"
+    },
+    {
+      "name": "DEMO_SESSION_SECRET",
+      "type": "secret_text"
+    }
+  ]
+}

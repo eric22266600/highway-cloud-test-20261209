@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "synthetic-page-index-v1",
+  "contract": {
+    "file": "synthetic-contract.pdf",
+    "pages": 2,
+    "sha256": "4d334c31ef48fd0807bd8a8e942e29092787f361e2ddaea502b503cfdfdb7377"
+  },
+  "clauses": [
+    {
+      "clauseId": "I-P01",
+      "physicalPage": 1,
+      "text": "鋁合金護欄立柱中心間距不得大於 1.80 公尺。"
+    },
+    {
+      "clauseId": "I-P02",
+      "physicalPage": 1,
+      "text": "夜間導引標誌照度不得低於 60 lux。"
+    },
+    {
+      "clauseId": "I-P03",
+      "physicalPage": 1,
+      "text": "排水構件每 40 件至少抽驗 1 件。"
+    },
+    {
+      "clauseId": "I-P04",
+      "physicalPage": 2,
+      "text": "防撞墊固定螺栓鎖固扭矩不得低於 95 N·m。"
+    },
+    {
+      "clauseId": "I-P05",
+      "physicalPage": 2,
+      "text": "送審文件須包含電子水平儀校正紀錄附件。"
+    }
+  ],
+  "documents": [
+    {
+      "caseId": "unnumbered-cover",
+      "file": "review-01.pdf",
+      "pages": 3,
+      "sha256": "8237c388bde95360525c8dab964cb97d4ea48effd35cbf0537140d7311ab2bf3"
+    },
+    {
+      "caseId": "roman-front-matter",
+      "file": "review-02.pdf",
+      "pages": 4,
+      "sha256": "d32cdb5548bb71f949a126a496fd0e55ce8833771ab5c70068ac384e447e0777"
+    },
+    {
+      "caseId": "restart-by-section",
+      "file": "review-03.pdf",
+      "pages": 4,
+      "sha256": "d27d3cf2a564f58886d56397d8e1fb226345b9fc374113db4fe80b4a41eb7d87"
+    },
+    {
+      "caseId": "no-visible-page-numbers",
+      "file": "review-04.pdf",
+      "pages": 3,
+      "sha256": "f04cd4f11679e233fb71ccdf521990905d0718febd4d1f00b8053ba883382511"
+    },
+    {
+      "caseId": "nonstandard-start-clean",
+      "file": "review-05.pdf",
+      "pages": 2,
+      "sha256": "36c8f1f3414846d6250d9bd295730a23d7fe504aee387765bc4788a03ab07017"
+    }
+  ]
+}

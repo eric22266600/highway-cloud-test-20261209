@@ -1,0 +1,16 @@
+{
+  "target": "highway-ai-review-test",
+  "active": "897c6939-42cf-4b23-a511-47a69469c408",
+  "candidate": "a4ae4fe9-c594-4e49-81fe-942fd010a0ff",
+  "candidateEffective": false,
+  "rejectedCandidate": "e6afc1c0-b444-41ee-b784-8cc73a6267a2",
+  "rejectedReason": "Synthetic missing-evidence misclassification",
+  "database": "e0c45563-1095-481d-a296-466b02f3a4e7",
+  "publicDemoActive": "f8928b43-8478-4976-a72a-11512dbf73f6",
+  "previews": false,
+  "secretNames": [
+    "DEMO_ACCESS_PASSWORD",
+    "DEMO_ACCESS_USER",
+    "DEMO_SESSION_SECRET"
+  ]
+}

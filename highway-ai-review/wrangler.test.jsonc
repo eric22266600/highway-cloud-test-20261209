@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "highway-ai-review-test",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "HIGHWAY_MODE": "demo",
+    "DEMO_STORAGE": "d1",
+    "DEMO_ALLOW_RESET": "false",
+    "DEMO_ALLOW_GEMINI": "false",
+    "HIGHWAY_ONLINE_TEST": "true",
+    "HIGHWAY_FORM_LOGIN": "true",
+    "HIGHWAY_ONLINE_HOST": "highway-ai-review-test.eric22660.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "DEMO_DB",
+      "database_name": "highway-ai-review-test",
+      "database_id": "e0c45563-1095-481d-a296-466b02f3a4e7",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}

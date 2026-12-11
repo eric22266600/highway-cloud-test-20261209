@@ -1,0 +1,14 @@
+{
+  "worker": "highway-ai-review-workshop",
+  "version": "5abc872f-8307-4b75-b56c-6f40dadc3e4c",
+  "sourceCommit": "2216b1c",
+  "traffic": 100,
+  "database": "27cec5ae-31ee-46ee-a8b7-f716fe902d78",
+  "rollback": "2c474dbb-4579-4e2f-bd4b-5581da06e54f",
+  "protectedTestVersion": "5f9d176f-8252-4b89-920c-dec98f30f5cb",
+  "originalDemoVersion": "f8928b43-8478-4976-a72a-11512dbf73f6",
+  "previewUrlsEnabled": false,
+  "accountPlan": "teams_free",
+  "subscriptionUsd": 0,
+  "verifiedAt": "2026-12-10T23:34:08.4456409Z"
+}
