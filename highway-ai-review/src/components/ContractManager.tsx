@@ -23,6 +23,7 @@ interface ContractManagerProps {
   localMvp?: boolean;
   onlineTest?: boolean;
   publicWorkshop?: boolean;
+  chunkedUpload?: boolean;
   projects: Project[];
   clauses: ContractClause[];
   onRefresh: () => Promise<void>;
@@ -34,6 +35,7 @@ export default function ContractManager({
   localMvp = false,
   onlineTest = false,
   publicWorkshop = false,
+  chunkedUpload = false,
   projects,
   clauses,
   onRefresh,
@@ -92,7 +94,7 @@ export default function ContractManager({
       fd.append("project_id", selectedProjectId);
       fd.append("doc_name", docName || file.name.replace(/\.pdf$/i, ""));
 
-      const res = await postDocument("/api/contracts", fd, publicWorkshop,
+      const res = await postDocument("/api/contracts", fd, chunkedUpload || publicWorkshop,
         text => { setMessage({ kind: "info", text }); queued?.onState("處理中", text); },
         action === "preview" ? "Workers AI 正在擷取本批條文…" : "正在核對 PDF 原文與實體頁碼…");
       const data = await res.json();
@@ -271,7 +273,7 @@ export default function ContractManager({
             )}
           </button>
           <div className="md:col-span-4 flex flex-wrap gap-4 text-xs">
-            <label><input type="checkbox" checked={testData} onChange={(e) => setTestData(e.target.checked)} /> {onlineTest ? publicWorkshop ? "確認文件已獲授權上傳（公開規範或合成測試文件，支援分段上傳）" : "確認文件已獲授權上傳至 Cloudflare 測試站（文字 PDF，10 MiB、120 頁內）" : localMvp ? "確認文件已獲授權於本機處理" : "確認這是獲准用於 Demo 的測試 PDF"}</label>
+            <label><input type="checkbox" checked={testData} onChange={(e) => setTestData(e.target.checked)} /> {onlineTest ? (chunkedUpload || publicWorkshop) ? "確認文件已獲授權上傳至 Cloudflare R2（單檔 100 MiB 內，支援分段上傳）" : "確認文件已獲授權上傳至 Cloudflare 測試站（文字 PDF，100 MiB、120 頁內）" : localMvp ? "確認文件已獲授權於本機處理" : "確認這是獲准用於 Demo 的測試 PDF"}</label>
             {onlineTest && <label><input type="checkbox" checked={aiConsent} onChange={(e) => setAiConsent(e.target.checked)} /> 同意將候選原文片段交給 Workers AI 擷取</label>}
             {!localMvp && <label><input type="checkbox" checked={aiConsent} onChange={(e) => setAiConsent(e.target.checked)} /> 同意由 AI 解析已核准的合成條文</label>}
             <label><input type="checkbox" checked={allowReference} disabled={audience !== "vendor"} onChange={(e) => setAllowReference(e.target.checked)} /> {onlineTest ? "同意將所選條文原文交給 Cloudflare Workers AI 比對" : localMvp ? "允許已核對的條文供本機模型比對" : "同意已確認的測試條文供 AI 預審比對"}</label>

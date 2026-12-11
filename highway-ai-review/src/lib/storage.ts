@@ -1,12 +1,15 @@
 import fs from "node:fs/promises";
 import { AsyncLocalStorage } from "node:async_hooks";
-import { publicWorkshop } from "./demo-auth";
-import { isWorkshopDigest, workshopFileDigest } from "./workshop-files";
 import path from "node:path";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { publicWorkshop } from "./demo-auth";
 import { createInitialDemoDb } from "./demo-seed";
 import fixtures from "./demo-pdfs.json";
+import { onlineTestEnabled } from "./online-test";
+import { deleteR2Prefix, putPdfToR2, r2Bucket, r2FileKey, readPdfBufferFromR2 } from "./r2-storage";
 import type { AppDatabase, SystemConfigStatus } from "./types";
+import { isWorkshopDigest, workshopFileDigest } from "./workshop-files";
+import { maxUploadBytes } from "./workshop-upload-protocol";
 
 const files: Record<string, keyof typeof fixtures> = {
   "demo-contract-03310": "contract_03310.pdf",
@@ -51,11 +54,15 @@ const workshopGlobalCalls = 30;
 const workshopVisitorCalls = 10;
 
 export function getConfigStatus(): SystemConfigStatus {
+  const hasR2 = Boolean(r2Bucket());
   return {
     mode: "demo",
     hasGeminiKey: Boolean(process.env.GEMINI_API_KEY && process.env.DEMO_ALLOW_GEMINI === "true"),
     hasGoogleSheets: false,
     hasGoogleDrive: false,
+    hasR2Storage: hasR2,
+    chunkedUpload: publicWorkshop() || (process.env.DEMO_STORAGE === "d1" && (hasR2 || onlineTestEnabled())),
+    maxUploadBytes,
     resetEnabled: process.env.DEMO_ALLOW_RESET === "true",
   };
 }
@@ -169,26 +176,53 @@ export async function mutateDatabase<T>(change: Mutation<T>, file?: NewFile, res
       if ((await binding.batch(statements)).at(-1)?.meta.changes !== 1) throw new StorageConflict();
       return result;
     }
-    if (file && "uploadId" in file) throw new Error("Workshop upload outside workshop");
+
+    const bucket = r2Bucket();
     const { db, revision } = await snapshot(binding);
     const result = change(db);
     const statements: Statement[] = [];
     if (reset) {
       statements.push(binding.prepare("DELETE FROM demo_files WHERE EXISTS (SELECT 1 FROM demo_state WHERE id = 1 AND revision = ?)").bind(revision));
     }
+
+    let uploadedR2Key: string | null = null;
     if (file) {
-      for (let offset = 0; offset < file.bytes.length; offset += chunkSize) {
-        const chunk = file.bytes.subarray(offset, offset + chunkSize).toString("base64");
+      if ("uploadId" in file) {
         statements.push(binding.prepare(
-          "INSERT INTO demo_files (file_id, part, bytes) SELECT ?, ?, ? WHERE EXISTS (SELECT 1 FROM demo_state WHERE id = 1 AND revision = ?)"
-        ).bind(file.id, offset / chunkSize, chunk, revision));
+          "INSERT INTO workshop_files (owner, file_id, digest) SELECT 'site', ?, ? WHERE EXISTS (SELECT 1 FROM demo_state WHERE id = 1 AND revision = ?)"
+        ).bind(file.id, "upload:" + file.uploadId, revision));
+      } else if (bucket) {
+        uploadedR2Key = r2FileKey(file.id);
+        await putPdfToR2(bucket, uploadedR2Key, file.bytes, { fileId: file.id });
+      } else {
+        for (let offset = 0; offset < file.bytes.length; offset += chunkSize) {
+          const chunk = file.bytes.subarray(offset, offset + chunkSize).toString("base64");
+          statements.push(binding.prepare(
+            "INSERT INTO demo_files (file_id, part, bytes) SELECT ?, ?, ? WHERE EXISTS (SELECT 1 FROM demo_state WHERE id = 1 AND revision = ?)"
+          ).bind(file.id, offset / chunkSize, chunk, revision));
+        }
       }
     }
     statements.push(binding.prepare(
       "UPDATE demo_state SET revision = revision + 1, document = ? WHERE id = 1 AND revision = ?"
     ).bind(serialize(db), revision));
-    const results = await binding.batch(statements);
-    if (results.at(-1)?.meta.changes !== 1) throw new StorageConflict();
+
+    try {
+      const results = await binding.batch(statements);
+      if (results.at(-1)?.meta.changes !== 1) throw new StorageConflict();
+    } catch (error) {
+      if (bucket && uploadedR2Key) {
+        await bucket.delete(uploadedR2Key).catch(() => {});
+      }
+      throw error;
+    }
+
+    if (reset) {
+      await binding.prepare("DELETE FROM workshop_files WHERE owner = 'site'").run().catch(() => {});
+      if (bucket) {
+        await deleteR2Prefix(bucket, "files/").catch(() => {});
+      }
+    }
     return result;
   }
 
@@ -235,14 +269,37 @@ export async function readPdfBuffer(id: string): Promise<Buffer | null> {
   if (!/^pdf-[\da-f-]{36}$/.test(id)) return null;
   const binding = d1();
   if (binding) {
+    const bucket = r2Bucket();
     if (publicWorkshop()) {
+      const owner = requireWorkshop();
       const row = await binding.prepare("SELECT digest FROM workshop_files WHERE owner = ? AND file_id = ?")
-        .bind(requireWorkshop(), id).first<{ digest: string }>();
-      if (!row || !isWorkshopDigest(row.digest)) return null;
+        .bind(owner, id).first<{ digest: string }>();
+      if (!row) return null;
+      if (row.digest.startsWith("upload:") && bucket) {
+        const uploadId = row.digest.slice("upload:".length);
+        const upload = await binding.prepare("SELECT r2_key FROM workshop_uploads WHERE owner = ? AND id = ? AND ready = 1")
+          .bind(owner, uploadId).first<{ r2_key: string | null }>().catch(() => null);
+        if (upload?.r2_key) return readPdfBufferFromR2(bucket, upload.r2_key);
+      }
+      if (!isWorkshopDigest(row.digest)) return null;
       const { ASSETS } = getCloudflareContext().env as unknown as { ASSETS: { fetch(input: Request): Promise<Response> } };
       const response = await ASSETS.fetch(new Request("https://" + process.env.HIGHWAY_ONLINE_HOST + "/workshop-fixtures/" + row.digest + ".pdf"));
       return response.ok ? Buffer.from(await response.arrayBuffer()) : null;
     }
+
+    if (bucket) {
+      const upload = await binding.prepare(
+        "SELECT u.r2_key FROM workshop_files f JOIN workshop_uploads u ON u.owner = f.owner AND f.digest = 'upload:' || u.id " +
+        "WHERE f.owner = 'site' AND f.file_id = ? AND u.ready = 1"
+      ).bind(id).first<{ r2_key: string | null }>().catch(() => null);
+      if (upload?.r2_key) {
+        const fromUpload = await readPdfBufferFromR2(bucket, upload.r2_key);
+        if (fromUpload) return fromUpload;
+      }
+      const fromDirect = await readPdfBufferFromR2(bucket, r2FileKey(id));
+      if (fromDirect) return fromDirect;
+    }
+
     const { results } = await binding.prepare("SELECT bytes FROM demo_files WHERE file_id = ? ORDER BY part")
       .bind(id).all<{ bytes: string }>();
     return results.length ? Buffer.concat(results.map(({ bytes }) => Buffer.from(bytes, "base64"))) : null;
@@ -254,5 +311,3 @@ export async function readPdfBuffer(id: string): Promise<Buffer | null> {
     return null;
   }
 }
-
-

@@ -1,5 +1,7 @@
+import { maxUploadBytes } from "./workshop-upload-protocol";
+
 export const onlineModel = "@cf/qwen/qwen3.8-27b";
-export const onlinePdfLimit = 10 * 1024 * 1024;
+export const onlinePdfLimit = maxUploadBytes;
 export const onlinePageLimit = 120;
 
 export function onlineTestEnabled() {

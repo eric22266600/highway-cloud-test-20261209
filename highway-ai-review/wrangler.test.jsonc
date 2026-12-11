@@ -32,6 +32,12 @@
       "migrations_dir": "migrations"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "DOCUMENTS_BUCKET",
+      "bucket_name": "highway-ai-review-test"
+    }
+  ],
   "ai": {
     "binding": "AI"
   }

@@ -1,6 +1,8 @@
 import { publicWorkshop } from "./demo-auth";
 import { HttpError } from "./http";
+import { onlineTestEnabled } from "./online-test";
 import { normalizeEvidenceText, type IndexedPage } from "./pdf-index";
+import { r2Bucket, servePdfFromR2 } from "./r2-storage";
 import { d1, requireWorkshop, type NewFile } from "./storage";
 import { workshopPartBytes } from "./workshop-upload-protocol";
 
@@ -11,20 +13,34 @@ export interface WorkshopUpload {
   sha: string;
   pages: number;
   ready: number;
+  r2_key?: string | null;
+  r2_upload_id?: string | null;
+}
+
+export function chunkedUploadEnabled() {
+  if (publicWorkshop()) return true;
+  return process.env.DEMO_STORAGE === "d1" && (Boolean(r2Bucket()) || onlineTestEnabled());
 }
 
 export function workshopUploads() {
-  if (!publicWorkshop()) throw new HttpError(404, "此環境未啟用分段上傳");
+  if (!chunkedUploadEnabled()) throw new HttpError(404, "此環境未啟用分段上傳");
   const db = d1();
-  if (!db) throw new Error("Workshop requires D1");
-  return { db, owner: requireWorkshop() };
+  if (!db) throw new Error("Chunked upload requires D1");
+  return { db, owner: publicWorkshop() ? requireWorkshop() : "site", bucket: r2Bucket() };
 }
 
 export async function workshopUpload(id: string, project: string, role: string) {
   const { db, owner } = workshopUploads();
-  const upload = await db.prepare(
-    "SELECT id, name, bytes, sha, pages, ready FROM workshop_uploads WHERE owner = ? AND id = ? AND project = ? AND role = ?"
-  ).bind(owner, id, project, role).first<WorkshopUpload>();
+  let upload: WorkshopUpload | null = null;
+  try {
+    upload = await db.prepare(
+      "SELECT id, name, bytes, sha, pages, ready, r2_key, r2_upload_id FROM workshop_uploads WHERE owner = ? AND id = ? AND project = ? AND role = ?"
+    ).bind(owner, id, project, role).first<WorkshopUpload>();
+  } catch {
+    upload = await db.prepare(
+      "SELECT id, name, bytes, sha, pages, ready FROM workshop_uploads WHERE owner = ? AND id = ? AND project = ? AND role = ?"
+    ).bind(owner, id, project, role).first<WorkshopUpload>();
+  }
   if (!upload) throw new HttpError(404, "找不到此標案的上傳檔案");
   return upload;
 }
@@ -39,31 +55,58 @@ export async function workshopIndex(upload: WorkshopUpload) {
     ).bind(owner, upload.id, offset).all<{ page: number; lines: string }>();
     for (const item of results) {
       const lines: string[] = JSON.parse(item.lines);
-      index.push({ page: item.page, anchor: "P" + String(item.page).padStart(3, "0"),
-        lines, text: normalizeEvidenceText(lines.join(" ")) });
+      index.push({
+        page: item.page,
+        anchor: "P" + String(item.page).padStart(3, "0"),
+        lines,
+        text: normalizeEvidenceText(lines.join(" ")),
+      });
     }
   }
   if (index.length !== upload.pages) throw new Error("Workshop page index is incomplete");
   return index;
 }
 
-export function workshopFile(id: string, document: { upload: WorkshopUpload; bytes?: never } | { upload?: never; bytes: Buffer }): NewFile {
+export function workshopFile(
+  id: string,
+  document: { upload: WorkshopUpload; bytes?: never } | { upload?: never; bytes: Buffer }
+): NewFile {
   return document.upload ? { id, uploadId: document.upload.id } : { id, bytes: document.bytes };
 }
 
 export async function serveWorkshopUpload(req: Request, fileId: string) {
-  if (!publicWorkshop()) return null;
-  const { db, owner } = workshopUploads();
-  const upload = await db.prepare(
-    "SELECT u.id, u.bytes FROM workshop_files f JOIN workshop_uploads u ON u.owner = f.owner AND f.digest = 'upload:' || u.id " +
-    "WHERE f.owner = ? AND f.file_id = ? AND u.ready = 1"
-  ).bind(owner, fileId).first<Pick<WorkshopUpload, "id" | "bytes">>();
+  if (!chunkedUploadEnabled()) return null;
+  const { db, owner, bucket } = workshopUploads();
+  let upload: Pick<WorkshopUpload, "id" | "bytes" | "r2_key"> | null = null;
+  try {
+    upload = await db.prepare(
+      "SELECT u.id, u.bytes, u.r2_key FROM workshop_files f JOIN workshop_uploads u ON u.owner = f.owner AND f.digest = 'upload:' || u.id " +
+      "WHERE f.owner = ? AND f.file_id = ? AND u.ready = 1"
+    ).bind(owner, fileId).first<Pick<WorkshopUpload, "id" | "bytes" | "r2_key">>();
+  } catch {
+    try {
+      upload = await db.prepare(
+        "SELECT u.id, u.bytes FROM workshop_files f JOIN workshop_uploads u ON u.owner = f.owner AND f.digest = 'upload:' || u.id " +
+        "WHERE f.owner = ? AND f.file_id = ? AND u.ready = 1"
+      ).bind(owner, fileId).first<Pick<WorkshopUpload, "id" | "bytes">>();
+    } catch {
+      return null;
+    }
+  }
   if (!upload) return null;
 
+  if (upload.r2_key && bucket) {
+    return servePdfFromR2(req, bucket, upload.r2_key);
+  }
+
   const headers = new Headers({
-    "Content-Type": "application/pdf", "Content-Disposition": 'inline; filename="document.pdf"',
-    "Cache-Control": "private, no-store", "Accept-Ranges": "bytes", "X-Content-Type-Options": "nosniff",
-    "Content-Security-Policy": "frame-ancestors 'self'", "Cross-Origin-Resource-Policy": "same-origin",
+    "Content-Type": "application/pdf",
+    "Content-Disposition": 'inline; filename="document.pdf"',
+    "Cache-Control": "private, no-store",
+    "Accept-Ranges": "bytes",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Cross-Origin-Resource-Policy": "same-origin",
   });
   const range = req.headers.get("range");
   let start = 0;

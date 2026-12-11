@@ -144,6 +144,9 @@ export interface SystemConfigStatus {
   onlineTest?: boolean;
   websiteLogin?: boolean;
   publicWorkshop?: boolean;
+  chunkedUpload?: boolean;
+  hasR2Storage?: boolean;
+  maxUploadBytes?: number;
   remainingWorkersAiCalls?: number;
   hasGoogleSheets: boolean;
   hasGoogleDrive: boolean;

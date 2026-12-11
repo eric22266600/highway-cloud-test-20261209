@@ -1,4 +1,5 @@
 import { authorize, endpoint, HttpError } from "@/lib/http";
+import { r2Bucket, r2FileKey, servePdfFromR2 } from "@/lib/r2-storage";
 import { readPdfBuffer } from "@/lib/storage";
 import { serveWorkshopUpload } from "@/lib/workshop-uploads";
 
@@ -16,6 +17,11 @@ export const GET = endpoint(async (req, ctx: { params: Promise<{ fileId: string 
   if (!authorized) throw new HttpError(404, "找不到可存取的 PDF");
   const streamed = await serveWorkshopUpload(req, fileId);
   if (streamed) return streamed;
+  const bucket = r2Bucket();
+  if (bucket && /^pdf-[\da-f-]{36}$/.test(fileId)) {
+    const r2Response = await servePdfFromR2(req, bucket, r2FileKey(fileId));
+    if (r2Response) return r2Response;
+  }
   const bytes = await readPdfBuffer(fileId);
   if (!bytes) throw new HttpError(404, "找不到 PDF 原檔");
   return new Response(Uint8Array.from(bytes), {

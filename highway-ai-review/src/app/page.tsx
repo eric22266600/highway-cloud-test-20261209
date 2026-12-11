@@ -260,7 +260,9 @@ export default function HomePage() {
 
           {user.role === "vendor" ? (
             <VendorWorkspace key={online ? activeProject?.project_id : undefined} localMvp={stateData.config.localMvp}
-              onlineTest={online} publicWorkshop={stateData.config.publicWorkshop} user={user} projects={projects} clauses={clauses} submissions={submissions}
+              onlineTest={online} publicWorkshop={stateData.config.publicWorkshop}
+              chunkedUpload={Boolean(stateData.config.chunkedUpload || stateData.config.publicWorkshop)}
+              user={user} projects={projects} clauses={clauses} submissions={submissions}
               versions={versions} findings={findings} diffLogs={diffs} onRefresh={fetchState} />
           ) : online && tab === "projects" ? (
             <ProjectManager publicWorkshop={stateData.config.publicWorkshop} projects={data.projects} workspaces={data.review_workspaces ?? []} onRefresh={fetchState}
@@ -271,8 +273,12 @@ export default function HomePage() {
               <button type="button" className="review-control" onClick={() => setEngineerTab("projects")}>前往標案管理</button>
             </section>
           ) : tab === "contracts" ? (
-            online ? <ContractBatchManager publicWorkshop={stateData.config.publicWorkshop} key={activeProject?.project_id} projects={projects} clauses={clauses} onRefresh={fetchState} />
-              : <ContractManager localMvp={stateData.config.localMvp} projects={projects} clauses={clauses} onRefresh={fetchState} />
+            online ? <ContractBatchManager publicWorkshop={stateData.config.publicWorkshop}
+              chunkedUpload={Boolean(stateData.config.chunkedUpload || stateData.config.publicWorkshop)}
+              key={activeProject?.project_id} projects={projects} clauses={clauses} onRefresh={fetchState} />
+              : <ContractManager localMvp={stateData.config.localMvp}
+                chunkedUpload={Boolean(stateData.config.chunkedUpload)}
+                projects={projects} clauses={clauses} onRefresh={fetchState} />
           ) : tab === "ledger" ? (
             <AuditLedgerView db={scopedDb} />
           ) : (
